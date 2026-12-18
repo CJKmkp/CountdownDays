@@ -57,13 +57,13 @@ namespace CountdownDays
         {
             _draggingSv = true;
             SvArea.CaptureMouse();
-            ApplySvFromPosition(e.GetPosition(SvArea).X, e.GetPosition(SvArea).Y);
+            ApplySvFromPosition(e.GetPosition(SvSurface).X, e.GetPosition(SvSurface).Y);
             e.Handled = true;
         }
 
         private void SvArea_MouseMove(object sender, MouseEventArgs e)
         {
-            if (_draggingSv) ApplySvFromPosition(e.GetPosition(SvArea).X, e.GetPosition(SvArea).Y);
+            if (_draggingSv) ApplySvFromPosition(e.GetPosition(SvSurface).X, e.GetPosition(SvSurface).Y);
         }
 
         private void SvArea_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -76,8 +76,8 @@ namespace CountdownDays
 
         private void ApplySvFromPosition(double x, double y)
         {
-            var w = SvArea.ActualWidth > 0 ? SvArea.ActualWidth : SvDefaultSize;
-            var h = SvArea.ActualHeight > 0 ? SvArea.ActualHeight : SvDefaultSize;
+            var w = SvSurface.ActualWidth > 0 ? SvSurface.ActualWidth : SvDefaultSize;
+            var h = SvSurface.ActualHeight > 0 ? SvSurface.ActualHeight : SvDefaultSize;
             _sat = Clamp01(x / w);
             _val = Clamp01(1 - y / h);
             SelectedColor = HsvToRgb(_hue, _sat, _val);
@@ -89,13 +89,13 @@ namespace CountdownDays
         {
             _draggingHue = true;
             HueArea.CaptureMouse();
-            ApplyHueFromPosition(e.GetPosition(HueArea).Y);
+            ApplyHueFromPosition(e.GetPosition(HueSurface).Y);
             e.Handled = true;
         }
 
         private void HueArea_MouseMove(object sender, MouseEventArgs e)
         {
-            if (_draggingHue) ApplyHueFromPosition(e.GetPosition(HueArea).Y);
+            if (_draggingHue) ApplyHueFromPosition(e.GetPosition(HueSurface).Y);
         }
 
         private void HueArea_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -108,7 +108,7 @@ namespace CountdownDays
 
         private void ApplyHueFromPosition(double y)
         {
-            var h = HueArea.ActualHeight > 0 ? HueArea.ActualHeight : HueBarDefaultHeight;
+            var h = HueSurface.ActualHeight > 0 ? HueSurface.ActualHeight : HueBarDefaultHeight;
             _hue = Clamp01(y / h) * 360.0;
             SelectedColor = HsvToRgb(_hue, _sat, _val);
             RefreshVisuals();
@@ -121,12 +121,12 @@ namespace CountdownDays
         {
             HueBaseBorder.Background = new SolidColorBrush(HsvToRgb(_hue, 1, 1));
 
-            var w = SvArea.ActualWidth > 0 ? SvArea.ActualWidth : SvDefaultSize;
-            var h = SvArea.ActualHeight > 0 ? SvArea.ActualHeight : SvDefaultSize;
+            var w = SvSurface.ActualWidth > 0 ? SvSurface.ActualWidth : SvDefaultSize;
+            var h = SvSurface.ActualHeight > 0 ? SvSurface.ActualHeight : SvDefaultSize;
             SvThumbTransform.X = _sat * w - 8;
             SvThumbTransform.Y = (1 - _val) * h - 8;
 
-            var hueH = HueArea.ActualHeight > 0 ? HueArea.ActualHeight : HueBarDefaultHeight;
+            var hueH = HueSurface.ActualHeight > 0 ? HueSurface.ActualHeight : HueBarDefaultHeight;
             HueThumbTransform.Y = (_hue % 360) / 360.0 * hueH - 6;
 
             PreviewSwatch.Background = new SolidColorBrush(SelectedColor);
