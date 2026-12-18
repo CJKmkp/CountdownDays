@@ -23,7 +23,7 @@
             </StackPanel>
         </Grid>
 
-        <!-- HSV 交互取色：饱和度/明度方区 + 色相条 -->
+        <!-- HSV 交互取色：坐标统一相对于实际绘制内容区域 -->
         <Grid Margin="0,16,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -36,7 +36,7 @@
                     MouseLeftButtonDown="SvArea_MouseLeftButtonDown"
                     MouseMove="SvArea_MouseMove"
                     MouseLeftButtonUp="SvArea_MouseLeftButtonUp">
-                <Grid>
+                <Grid x:Name="SvSurface">
                     <Border x:Name="HueBaseBorder"/>
                     <Rectangle IsHitTestVisible="False">
                         <Rectangle.Fill>
@@ -64,14 +64,15 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" x:Name="HueArea" Width="22" Height="190" Margin="14,0,0,0"
+            <!-- 外宽增加到 24：扣除左右 1px 边框后，内部仍有 22px 容纳指示器 -->
+            <Border Grid.Column="1" x:Name="HueArea" Width="24" Height="190" Margin="14,0,0,0"
                     HorizontalAlignment="Left" CornerRadius="8" ClipToBounds="True" Cursor="Cross"
                     Background="{DynamicResource ControlFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1"
                     MouseLeftButtonDown="HueArea_MouseLeftButtonDown"
                     MouseMove="HueArea_MouseMove"
                     MouseLeftButtonUp="HueArea_MouseLeftButtonUp">
-                <Grid>
+                <Grid x:Name="HueSurface">
                     <Rectangle>
                         <Rectangle.Fill>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -110,7 +111,7 @@
                      KeyDown="RgbBox_KeyDown" LostFocus="RgbBox_LostFocus"/>
             <TextBlock Text="B" Width="14" VerticalAlignment="Center" Opacity="0.6"/>
             <TextBox x:Name="BlueBox" Width="58" Padding="6,5" FontFamily="Consolas"
-                     KeyDown="RgbBox_KeyDown" LostFocus="RgbBox_LostFocus"/>
+                     KeyDown="RgbBox_KeyDown" LostFocus="RgbBox_LostFocus" />
         </ikw:SimpleStackPanel>
     </StackPanel>
 </UserControl>
