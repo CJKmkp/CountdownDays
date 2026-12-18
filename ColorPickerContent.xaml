@@ -56,6 +56,7 @@
                     </Rectangle>
                     <Ellipse x:Name="SvThumb" Width="16" Height="16"
                              Fill="White" Stroke="#FF000000" StrokeThickness="1.2"
+                             HorizontalAlignment="Left" VerticalAlignment="Top"
                              IsHitTestVisible="False">
                         <Ellipse.RenderTransform>
                             <TranslateTransform x:Name="SvThumbTransform"/>
@@ -88,6 +89,7 @@
                     </Rectangle>
                     <Border x:Name="HueThumb" Width="22" Height="12" CornerRadius="4"
                             Background="White" BorderBrush="#FF000000" BorderThickness="1.2"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"
                             IsHitTestVisible="False">
                         <Border.RenderTransform>
                             <TranslateTransform x:Name="HueThumbTransform"/>
