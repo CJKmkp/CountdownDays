@@ -42,7 +42,7 @@
                                FontWeight="Light" LineHeight="176"
                                Foreground="{DynamicResource CountdownForegroundBrush}"
                                Text="0"/>
-                    <TextBlock Text="DAYS" FontSize="16" FontWeight="SemiBold"
+                    <TextBlock x:Name="CompositionDaysUnit" Text="天" FontSize="16" FontWeight="SemiBold"
                                Foreground="{DynamicResource CountdownAccentBrush}"
                                VerticalAlignment="Bottom" Margin="8,0,0,28"/>
                 </StackPanel>
@@ -86,10 +86,10 @@
                                 <TextBlock x:Name="FloatingTime" FontSize="44" FontWeight="SemiBold"
                                            Foreground="{DynamicResource CountdownForegroundBrush}" Text="00:00:00"/>
                             </Viewbox>
-                            <TextBlock Text="天" FontSize="13"
+                            <TextBlock x:Name="FloatingDaysUnit" Text="天" FontSize="13"
                                        Foreground="{DynamicResource CountdownAccentBrush}"
                                        HorizontalAlignment="Right"/>
-                            <TextBlock Text="时:分:秒" FontSize="13"
+                            <TextBlock x:Name="FloatingTimeUnit" Text="时:分:秒" FontSize="13"
                                        Foreground="{DynamicResource CountdownAccentBrush}"
                                        HorizontalAlignment="Right" Margin="0,2,0,0"/>
                         </StackPanel>
@@ -120,7 +120,7 @@
                                    FontWeight="Light"
                                    Foreground="{DynamicResource CountdownForegroundBrush}"
                                    Text="0"/>
-                        <TextBlock Text="天" FontSize="18"
+                        <TextBlock x:Name="OverlayDaysUnit" Text="天" FontSize="18"
                                    Foreground="{DynamicResource CountdownAccentBrush}"
                                    VerticalAlignment="Bottom" Margin="5,0,0,20"/>
                     </StackPanel>
@@ -132,7 +132,7 @@
                                    FontWeight="Medium"
                                    Foreground="{DynamicResource CountdownForegroundBrush}"
                                    Text="00:00:00"/>
-                        <TextBlock Text="时 : 分 : 秒" FontSize="12"
+                        <TextBlock x:Name="OverlayTimeUnit" Text="时 : 分 : 秒" FontSize="12"
                                    Foreground="{DynamicResource CountdownAccentBrush}"
                                    Margin="0,4,0,0"/>
                     </StackPanel>
