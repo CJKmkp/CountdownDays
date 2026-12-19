@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 using iNKORE.UI.WPF.Modern.Controls;
 
 namespace CountdownDays
@@ -13,11 +14,19 @@ namespace CountdownDays
         private readonly CountdownDaysPlugin _plugin;
         private bool _isInitializing;
         private bool _isUpdatingSelection;
+        private bool _appearanceSavePending;
+        private readonly DispatcherTimer _appearanceSaveTimer;
 
         public SettingsView(CountdownDaysPlugin plugin)
         {
             InitializeComponent();
             _plugin = plugin;
+            _appearanceSaveTimer = new DispatcherTimer(DispatcherPriority.Background)
+            {
+                Interval = TimeSpan.FromMilliseconds(350)
+            };
+            _appearanceSaveTimer.Tick += (_, __) => FlushAppearanceSave();
+            Unloaded += SettingsView_Unloaded;
             _isInitializing = true;
             DesktopStyleCombo.ItemsSource = Strings.DesktopStyleNames;
             DesktopStyleCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.DesktopStyle));
@@ -103,8 +112,8 @@ namespace CountdownDays
                 OpacityValueText.Text = $"{e.NewValue:0}%";
             if (_plugin == null || _isInitializing) return;
             _plugin.Config.WindowOpacity = (int)e.NewValue;
-            _plugin.SaveConfig();
-            _plugin.Refresh();
+            _plugin.RefreshAppearance();
+            ScheduleAppearanceSave();
         }
 
         private void ScaleSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -114,8 +123,29 @@ namespace CountdownDays
                 ScaleValueText.Text = $"{e.NewValue * 100:0}%";
             if (_plugin == null || _isInitializing) return;
             _plugin.Config.UiScale = Math.Round(e.NewValue, 2);
+            _plugin.RefreshAppearance();
+            ScheduleAppearanceSave();
+        }
+
+        // Coalesce rapid slider changes: preview immediately, persist once the user pauses.
+        private void ScheduleAppearanceSave()
+        {
+            _appearanceSavePending = true;
+            _appearanceSaveTimer.Stop();
+            _appearanceSaveTimer.Start();
+        }
+
+        private void FlushAppearanceSave()
+        {
+            _appearanceSaveTimer.Stop();
+            if (!_appearanceSavePending) return;
+            _appearanceSavePending = false;
             _plugin.SaveConfig();
-            _plugin.Refresh();
+        }
+
+        private void SettingsView_Unloaded(object sender, RoutedEventArgs e)
+        {
+            FlushAppearanceSave();
         }
 
         // ---------------- 目标列表 ----------------
