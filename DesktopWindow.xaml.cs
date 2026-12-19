@@ -171,6 +171,7 @@ namespace CountdownDays
 
         public void ApplyAppearance(CountdownConfig config)
         {
+            ApplyDesktopStyle(config.DesktopStyle);
             var scale = Math.Max(0.5, Math.Min(2.0, config.UiScale <= 0 ? 1.0 : config.UiScale));
             if (Math.Abs(scale - _appliedScale) > 0.001)
             {
@@ -188,6 +189,58 @@ namespace CountdownDays
             {
                 SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
                 _appliedAccentColor = config.AccentColor;
+            }
+        }
+
+        private void ApplyDesktopStyle(int style)
+        {
+            style = Math.Max(0, Math.Min(2, style));
+            // Keep the same transparent desktop-layer host and existing drag/countdown
+            // behavior; only the visual treatment changes.
+            switch (style)
+            {
+                case 0: // Wallpaper composition: typography blends into the wallpaper.
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(12, 8, 12, 8);
+                    Card.Background = Brushes.Transparent;
+                    Card.BorderBrush = Brushes.Transparent;
+                    Card.BorderThickness = new Thickness(0);
+                    Card.CornerRadius = new CornerRadius(0);
+                    TitleText.TextAlignment = TextAlignment.Center;
+                    TitleText.FontSize = 16;
+                    DaysNumberText.FontSize = 142;
+                    break;
+                case 2: // Wallpaper overlay: subdued translucent information surface.
+                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(150, 8, 20, 18));
+                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(48, 255, 255, 255));
+                    RootBorder.BorderThickness = new Thickness(1);
+                    RootBorder.CornerRadius = new CornerRadius(18);
+                    RootBorder.Padding = new Thickness(20);
+                    Card.Background = new SolidColorBrush(Color.FromArgb(24, 0, 0, 0));
+                    Card.BorderBrush = new SolidColorBrush(Color.FromArgb(36, 255, 255, 255));
+                    Card.BorderThickness = new Thickness(1);
+                    Card.CornerRadius = new CornerRadius(14);
+                    TitleText.TextAlignment = TextAlignment.Left;
+                    TitleText.FontSize = 17;
+                    DaysNumberText.FontSize = 120;
+                    break;
+                default: // Floating widget: current compact glass-like treatment.
+                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(166, 0, 0, 0));
+                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(51, 255, 255, 255));
+                    RootBorder.BorderThickness = new Thickness(1);
+                    RootBorder.CornerRadius = new CornerRadius(16);
+                    RootBorder.Padding = new Thickness(20);
+                    Card.Background = new SolidColorBrush(Color.FromArgb(34, 0, 0, 0));
+                    Card.BorderBrush = new SolidColorBrush(Color.FromArgb(51, 255, 255, 255));
+                    Card.BorderThickness = new Thickness(1);
+                    Card.CornerRadius = new CornerRadius(14);
+                    TitleText.TextAlignment = TextAlignment.Center;
+                    TitleText.FontSize = 18;
+                    DaysNumberText.FontSize = 120;
+                    break;
             }
         }
 
