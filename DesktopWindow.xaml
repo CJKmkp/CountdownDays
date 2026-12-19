@@ -28,6 +28,9 @@
                            Foreground="{DynamicResource CountdownForegroundBrush}"
                            HorizontalAlignment="Left" VerticalAlignment="Top"
                            Margin="8,36,180,0"/>
+                <Rectangle Width="28" Height="2" Fill="{DynamicResource CountdownAccentBrush}"
+                           HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,27,0,0"
+                           Opacity="0.8"/>
                 <Path Data="M 360,390 A 250,250 0 0 1 610,140"
                       Stroke="{DynamicResource CountdownAccentBrush}" StrokeThickness="1.5"
                       Opacity="0.55" Fill="Transparent"/>
@@ -58,15 +61,29 @@
 
             <!-- 02 / Focus widget: compact dark tile; centered hierarchy, days first and time directly beneath. -->
             <Grid x:Name="FloatingRoot" Visibility="Visible" ClipToBounds="False">
-                <Border Background="#FF111827" CornerRadius="16"/>
+                <Border CornerRadius="16" BorderThickness="1" BorderBrush="#38FFFFFF">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FF111827" Offset="0"/>
+                            <GradientStop Color="#FF18263B" Offset="0.58"/>
+                            <GradientStop Color="#FF101827" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Border CornerRadius="15" BorderThickness="1" BorderBrush="#16FFFFFF"
+                        Margin="2" Background="Transparent" IsHitTestVisible="False"/>
                 <Ellipse Width="190" Height="190" Fill="#243F6BFF"
                          HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-88,-55,0"/>
                 <Ellipse Width="116" Height="116" Fill="#28C0FF9C"
                          HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-48,0,0,-54"/>
-                <Rectangle Width="3" Height="76" RadiusX="2" RadiusY="2"
+                <Rectangle Width="2" Height="52" RadiusX="1" RadiusY="1"
                            Fill="{DynamicResource CountdownAccentBrush}"
                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,0"
-                           Opacity="0.9"/>
+                           Opacity="0.82">
+                    <Rectangle.Effect>
+                        <DropShadowEffect Color="#FFC0FF9C" BlurRadius="12" ShadowDepth="0" Opacity="0.35"/>
+                    </Rectangle.Effect>
+                </Rectangle>
                 <Grid Margin="24,16,24,16">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -104,10 +121,19 @@
             <Grid x:Name="OverlayRoot" Visibility="Collapsed">
                 <Ellipse Width="220" Height="220" Fill="#14FFFFFF"
                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-80,0"/>
-                <Border Background="#C90B1422" BorderBrush="#38FFFFFF"
-                        BorderThickness="1" CornerRadius="12"
+                <Border BorderThickness="1" CornerRadius="14"
                         HorizontalAlignment="Left" VerticalAlignment="Center"
-                        Width="470" Padding="22,18">
+                        Width="470" Padding="22,18" BorderBrush="#55FFFFFF">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#E6101B2D" Offset="0"/>
+                            <GradientStop Color="#D90B1422" Offset="0.55"/>
+                            <GradientStop Color="#C9081220" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect Color="#FF000000" BlurRadius="28" ShadowDepth="8" Opacity="0.32"/>
+                    </Border.Effect>
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
