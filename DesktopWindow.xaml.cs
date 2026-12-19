@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -47,13 +48,14 @@ namespace CountdownDays
 
         private const int HWND_BOTTOM = 1;
         // 设计基准尺寸，实际窗口尺寸 = 基准 × 缩放系数。
-        private const double LogicalWidth = 560;
-        private const double LogicalHeight = 260;
+        private double _logicalWidth = 560;
+        private double _logicalHeight = 260;
         private readonly CountdownDaysPlugin _plugin;
         private readonly DispatcherTimer _tickTimer;
         private readonly ScaleTransform _rootScaleTransform = new ScaleTransform(1, 1);
         private bool _positionRestored;
         private double _appliedScale = -1;
+        private int _appliedStyle = -1;
         private string _appliedTextColor;
         private string _appliedAccentColor;
 
@@ -144,13 +146,16 @@ namespace CountdownDays
 
         private void HeaderInitialize()
         {
-            TitleText.Text = Strings.Title;
         }
 
         private void ApplyTitles()
         {
-            DaysUnitText.Text = Strings.DaysUnit;
-            TimeUnitText.Text = Strings.TimeUnit;
+            CompositionDaysUnit.Text = Strings.DaysUnit;
+            FloatingDaysUnit.Text = Strings.DaysUnit;
+            OverlayDaysUnit.Text = Strings.DaysUnit;
+            FloatingTimeUnit.Text = Strings.TimeUnit;
+            OverlayTimeUnit.Text = Strings.TimeUnit;
+            CompositionChapter.Text = "COUNTDOWN  /  A NEW CHAPTER";
         }
 
         public void ApplyConfig(CountdownConfig config)
@@ -171,6 +176,14 @@ namespace CountdownDays
 
         public void ApplyAppearance(CountdownConfig config)
         {
+            var style = Math.Max(0, Math.Min(2, config.DesktopStyle));
+            if (style != _appliedStyle)
+            {
+                ApplyDesktopStyle(style);
+                _appliedStyle = style;
+                // A style can change the logical window dimensions even when scale stays the same.
+                _appliedScale = -1;
+            }
             var scale = Math.Max(0.5, Math.Min(2.0, config.UiScale <= 0 ? 1.0 : config.UiScale));
             if (Math.Abs(scale - _appliedScale) > 0.001)
             {
@@ -191,6 +204,48 @@ namespace CountdownDays
             }
         }
 
+        private void ApplyDesktopStyle(int style)
+        {
+            style = Math.Max(0, Math.Min(2, style));
+            CompositionRoot.Visibility = style == 0 ? Visibility.Visible : Visibility.Collapsed;
+            FloatingRoot.Visibility = style == 1 ? Visibility.Visible : Visibility.Collapsed;
+            OverlayRoot.Visibility = style == 2 ? Visibility.Visible : Visibility.Collapsed;
+
+            switch (style)
+            {
+                case 0:
+                    _logicalWidth = 720;
+                    _logicalHeight = 420;
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(28, 20, 28, 20);
+                    break;
+                case 2:
+                    _logicalWidth = 650;
+                    _logicalHeight = 260;
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(12);
+                    break;
+                default:
+                    _logicalWidth = 560;
+                    _logicalHeight = 260;
+                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(255, 17, 24, 39));
+                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(35, 255, 255, 255));
+                    RootBorder.BorderThickness = new Thickness(1);
+                    RootBorder.CornerRadius = new CornerRadius(20);
+                    RootBorder.Padding = new Thickness(0);
+                    break;
+            }
+
+            RootBorder.Width = _logicalWidth;
+            RootBorder.Height = _logicalHeight;
+        }
+
         private void ApplyScale(double scale)
         {
             // 根内容保持固定逻辑尺寸（LogicalWidth×LogicalHeight），以中心为原点做 RenderTransform 缩放；
@@ -200,8 +255,8 @@ namespace CountdownDays
             {
                 var centerX = Left + Width / 2;
                 var centerY = Top + Height / 2;
-                var newWidth = LogicalWidth * scale;
-                var newHeight = LogicalHeight * scale;
+                var newWidth = _logicalWidth * scale;
+                var newHeight = _logicalHeight * scale;
                 Width = newWidth;
                 Height = newHeight;
                 Left = centerX - newWidth / 2;
@@ -211,8 +266,8 @@ namespace CountdownDays
             else
             {
                 // 初始化阶段窗口尚未定位，只设尺寸，位置交给 PositionAtCenterBottom。
-                Width = LogicalWidth * scale;
-                Height = LogicalHeight * scale;
+                Width = _logicalWidth * scale;
+                Height = _logicalHeight * scale;
             }
 
             _rootScaleTransform.ScaleX = scale;
@@ -295,42 +350,44 @@ namespace CountdownDays
                 .ToList();
             if (entries.Count == 0)
             {
-                TitleText.Text = Strings.Title;
-                DaysNumberText.Text = "—";
-                DaysUnitText.Text = Strings.DaysUnit;
-                TimeText.Text = "—";
-                TimeUnitText.Text = Strings.TimeUnit;
+                SetCountdownText(Strings.Title, "—", "—");
                 return;
             }
 
             var now = DateTimeOffset.Now;
-            // 显示设置页选中的目标；未选中时默认显示最近到期的目标。
             var entry = entries.FirstOrDefault(a => a.Id == _plugin.Config.SelectedEntryId)
                 ?? CountdownCalculator.Sort(entries, now).First();
-
             var target = CountdownCalculator.ResolveTarget(entry, now);
             var diff = target - now;
-
-            if (entry.Kind == CountdownKind.Anniversary)
-            {
-                TitleText.Text = string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title);
-            }
-            else
-            {
-                TitleText.Text = string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
-            }
-
+            var title = entry.Kind == CountdownKind.Anniversary
+                ? string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title)
+                : string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
+            string days;
+            string time;
             if (diff < TimeSpan.Zero)
             {
-                // 已过期：显示已过去天数 + 到期状态，不再显示全 0。
-                DaysNumberText.Text = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
-                TimeText.Text = Strings.Due;
+                days = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
+                time = Strings.Due;
             }
             else
             {
-                DaysNumberText.Text = diff.Days.ToString();
-                TimeText.Text = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
+                days = diff.Days.ToString();
+                time = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
             }
+            SetCountdownText(title, days, time);
+        }
+
+        private void SetCountdownText(string title, string days, string time)
+        {
+            CompositionTitle.Text = title;
+            FloatingTitle.Text = title;
+            OverlayTitle.Text = title;
+            CompositionDays.Text = days;
+            FloatingDays.Text = days;
+            OverlayDays.Text = days;
+            CompositionTime.Text = time;
+            FloatingTime.Text = time;
+            OverlayTime.Text = time;
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
