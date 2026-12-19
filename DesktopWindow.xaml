@@ -134,7 +134,7 @@
                 <Ellipse Width="220" Height="220" Fill="#14FFFFFF"
                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-80,0"/>
                 <Border BorderThickness="1" CornerRadius="14"
-                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="28,0,0,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="48,0,0,0"
                         Width="470" Padding="22,18" BorderBrush="#55FFFFFF">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
