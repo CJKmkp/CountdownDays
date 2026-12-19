@@ -19,6 +19,8 @@ namespace CountdownDays
             InitializeComponent();
             _plugin = plugin;
             _isInitializing = true;
+            DesktopStyleCombo.ItemsSource = Strings.DesktopStyleNames;
+            DesktopStyleCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.DesktopStyle));
             OpacitySlider.Value = plugin.Config.WindowOpacity > 0 ? plugin.Config.WindowOpacity : 90;
             ScaleSlider.Value = plugin.Config.UiScale > 0 ? plugin.Config.UiScale : 1.0;
             OpacityValueText.Text = $"{OpacitySlider.Value:0}%";
@@ -81,6 +83,14 @@ namespace CountdownDays
         {
             swatch.Background = new SolidColorBrush(color);
             label.Text = ColorFormat.ToHex(color);
+        }
+
+        private void DesktopStyleCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_plugin == null || _isInitializing || DesktopStyleCombo.SelectedIndex < 0) return;
+            _plugin.Config.DesktopStyle = DesktopStyleCombo.SelectedIndex;
+            _plugin.SaveConfig();
+            _plugin.Refresh();
         }
 
         // ---------------- 滑块 ----------------
