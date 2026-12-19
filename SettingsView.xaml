@@ -28,6 +28,11 @@
                                Padding="16,7" MinWidth="132" Click="ToggleWindowButton_Click"/>
                 </ui:SettingsCard>
 
+                <ui:SettingsCard Header="{x:Static local:Strings.DesktopStyleLabel}" Description="{x:Static local:Strings.DesktopStyleDescription}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Pictures}" FontSize="16"/></ui:SettingsCard.HeaderIcon>
+                    <ComboBox x:Name="DesktopStyleCombo" Width="190" MinWidth="160" SelectionChanged="DesktopStyleCombo_SelectionChanged"/>
+                </ui:SettingsCard>
+
                 <ui:SettingsCard Header="{x:Static local:Strings.OpacityLabel}"
                                  Description="{x:Static local:Strings.OpacityDescription}">
                     <ui:SettingsCard.HeaderIcon>
