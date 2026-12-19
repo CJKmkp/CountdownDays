@@ -204,121 +204,43 @@ namespace CountdownDays
         private void ApplyDesktopStyle(int style)
         {
             style = Math.Max(0, Math.Min(2, style));
-            // Each style has its own composition while sharing the same countdown data
-            // and desktop-window behavior.
-            var verticalComposition = style == 0;
-            _logicalWidth = verticalComposition ? 620 : (style == 2 ? 600 : 560);
-            _logicalHeight = verticalComposition ? 340 : (style == 2 ? 280 : 260);
-            RootBorder.Width = _logicalWidth;
-            RootBorder.Height = _logicalHeight;
-
-            CountdownGrid.RowDefinitions.Clear();
-            CountdownGrid.ColumnDefinitions.Clear();
-            if (verticalComposition)
-            {
-                CountdownGrid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                CountdownGrid.RowDefinitions.Add(new System.Windows.Controls.RowDefinition { Height = GridLength.Auto });
-                CountdownGrid.RowDefinitions.Add(new System.Windows.Controls.RowDefinition { Height = GridLength.Auto });
-                CountdownGrid.RowDefinitions.Add(new System.Windows.Controls.RowDefinition { Height = GridLength.Auto });
-                Grid.SetRow(DaysNumberContainer, 0);
-                Grid.SetColumn(DaysNumberContainer, 0);
-                Grid.SetRow(SeparatorLine, 1);
-                Grid.SetColumn(SeparatorLine, 0);
-                Grid.SetRow(TimePanel, 2);
-                Grid.SetColumn(TimePanel, 0);
-                DaysNumberContainer.HorizontalAlignment = HorizontalAlignment.Center;
-                DaysNumberContainer.VerticalAlignment = VerticalAlignment.Center;
-                DaysNumberContainer.Margin = new Thickness(0);
-                SeparatorLine.Width = 180;
-                SeparatorLine.Height = 1;
-                SeparatorLine.Margin = new Thickness(0, 10, 0, 10);
-                TimePanel.HorizontalAlignment = HorizontalAlignment.Center;
-                TimePanel.VerticalAlignment = VerticalAlignment.Center;
-                TimePanel.Margin = new Thickness(0);
-                TimePanel.FlowDirection = FlowDirection.LeftToRight;
-            }
-            else
-            {
-                CountdownGrid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 120 });
-                CountdownGrid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
-                CountdownGrid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(2, GridUnitType.Star), MinWidth = 200 });
-                CountdownGrid.RowDefinitions.Add(new System.Windows.Controls.RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-                Grid.SetRow(DaysNumberContainer, 0);
-                Grid.SetColumn(DaysNumberContainer, 0);
-                Grid.SetRow(SeparatorLine, 0);
-                Grid.SetColumn(SeparatorLine, 1);
-                Grid.SetRow(TimePanel, 0);
-                Grid.SetColumn(TimePanel, 2);
-                DaysNumberContainer.HorizontalAlignment = HorizontalAlignment.Right;
-                DaysNumberContainer.VerticalAlignment = VerticalAlignment.Bottom;
-                DaysNumberContainer.Margin = new Thickness(0, 0, 8, 0);
-                SeparatorLine.Width = 1;
-                SeparatorLine.Height = double.NaN;
-                SeparatorLine.Margin = new Thickness(0, 2, 0, 2);
-                TimePanel.VerticalAlignment = VerticalAlignment.Bottom;
-                TimePanel.Margin = new Thickness(8, 0, 0, 2);
-            }
+            CompositionRoot.Visibility = style == 0 ? Visibility.Visible : Visibility.Collapsed;
+            FloatingRoot.Visibility = style == 1 ? Visibility.Visible : Visibility.Collapsed;
+            OverlayRoot.Visibility = style == 2 ? Visibility.Visible : Visibility.Collapsed;
 
             switch (style)
             {
-                case 0: // Wallpaper composition: large centered typography with a vertical rhythm.
+                case 0:
+                    _logicalWidth = 620;
+                    _logicalHeight = 390;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
                     RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(16, 8, 16, 8);
-                    Card.Background = Brushes.Transparent;
-                    Card.BorderBrush = Brushes.Transparent;
-                    Card.BorderThickness = new Thickness(0);
-                    Card.CornerRadius = new CornerRadius(0);
-                    Card.Padding = new Thickness(0);
-                    TitleText.TextAlignment = TextAlignment.Center;
-                    TitleText.FontSize = 17;
-                    TitleText.Margin = new Thickness(0, 4, 0, 0);
-                    DaysNumberText.FontSize = 156;
-                    TimeText.FontSize = 34;
-                    DaysUnitText.HorizontalAlignment = HorizontalAlignment.Center;
-                    TimeUnitText.HorizontalAlignment = HorizontalAlignment.Center;
+                    RootBorder.Padding = new Thickness(22, 12, 22, 12);
                     break;
-                case 2: // Wallpaper overlay: light-weight information panel.
-                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(150, 8, 20, 18));
-                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(48, 255, 255, 255));
+                case 2:
+                    _logicalWidth = 590;
+                    _logicalHeight = 220;
+                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(142, 8, 16, 24));
+                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(58, 255, 255, 255));
                     RootBorder.BorderThickness = new Thickness(1);
-                    RootBorder.CornerRadius = new CornerRadius(18);
-                    RootBorder.Padding = new Thickness(20);
-                    Card.Background = new SolidColorBrush(Color.FromArgb(24, 0, 0, 0));
-                    Card.BorderBrush = new SolidColorBrush(Color.FromArgb(36, 255, 255, 255));
-                    Card.BorderThickness = new Thickness(1);
-                    Card.CornerRadius = new CornerRadius(14);
-                    Card.Padding = new Thickness(8);
-                    TitleText.TextAlignment = TextAlignment.Left;
-                    TitleText.FontSize = 17;
-                    TitleText.Margin = new Thickness(0, 4, 0, 8);
-                    DaysNumberText.FontSize = 120;
-                    TimeText.FontSize = 42;
-                    DaysUnitText.HorizontalAlignment = HorizontalAlignment.Right;
-                    TimeUnitText.HorizontalAlignment = HorizontalAlignment.Right;
+                    RootBorder.CornerRadius = new CornerRadius(10);
+                    RootBorder.Padding = new Thickness(22, 18, 22, 18);
                     break;
-                default: // Floating widget: original compact glass-like treatment.
+                default:
+                    _logicalWidth = 560;
+                    _logicalHeight = 260;
                     RootBorder.Background = new SolidColorBrush(Color.FromArgb(166, 0, 0, 0));
                     RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(51, 255, 255, 255));
                     RootBorder.BorderThickness = new Thickness(1);
                     RootBorder.CornerRadius = new CornerRadius(16);
                     RootBorder.Padding = new Thickness(20);
-                    Card.Background = new SolidColorBrush(Color.FromArgb(34, 0, 0, 0));
-                    Card.BorderBrush = new SolidColorBrush(Color.FromArgb(51, 255, 255, 255));
-                    Card.BorderThickness = new Thickness(1);
-                    Card.CornerRadius = new CornerRadius(14);
-                    Card.Padding = new Thickness(8);
-                    TitleText.TextAlignment = TextAlignment.Center;
-                    TitleText.FontSize = 18;
-                    TitleText.Margin = new Thickness(0, 4, 0, 8);
-                    DaysNumberText.FontSize = 120;
-                    TimeText.FontSize = 44;
-                    DaysUnitText.HorizontalAlignment = HorizontalAlignment.Right;
-                    TimeUnitText.HorizontalAlignment = HorizontalAlignment.Right;
                     break;
             }
+
+            RootBorder.Width = _logicalWidth;
+            RootBorder.Height = _logicalHeight;
         }
 
         private void ApplyScale(double scale)
@@ -425,42 +347,44 @@ namespace CountdownDays
                 .ToList();
             if (entries.Count == 0)
             {
-                TitleText.Text = Strings.Title;
-                DaysNumberText.Text = "—";
-                DaysUnitText.Text = Strings.DaysUnit;
-                TimeText.Text = "—";
-                TimeUnitText.Text = Strings.TimeUnit;
+                SetCountdownText(Strings.Title, "—", "—");
                 return;
             }
 
             var now = DateTimeOffset.Now;
-            // 显示设置页选中的目标；未选中时默认显示最近到期的目标。
             var entry = entries.FirstOrDefault(a => a.Id == _plugin.Config.SelectedEntryId)
                 ?? CountdownCalculator.Sort(entries, now).First();
-
             var target = CountdownCalculator.ResolveTarget(entry, now);
             var diff = target - now;
-
-            if (entry.Kind == CountdownKind.Anniversary)
-            {
-                TitleText.Text = string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title);
-            }
-            else
-            {
-                TitleText.Text = string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
-            }
-
+            var title = entry.Kind == CountdownKind.Anniversary
+                ? string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title)
+                : string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
+            string days;
+            string time;
             if (diff < TimeSpan.Zero)
             {
-                // 已过期：显示已过去天数 + 到期状态，不再显示全 0。
-                DaysNumberText.Text = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
-                TimeText.Text = Strings.Due;
+                days = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
+                time = Strings.Due;
             }
             else
             {
-                DaysNumberText.Text = diff.Days.ToString();
-                TimeText.Text = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
+                days = diff.Days.ToString();
+                time = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
             }
+            SetCountdownText(title, days, time);
+        }
+
+        private void SetCountdownText(string title, string days, string time)
+        {
+            CompositionTitle.Text = title;
+            FloatingTitle.Text = title;
+            OverlayTitle.Text = title;
+            CompositionDays.Text = days;
+            FloatingDays.Text = days;
+            OverlayDays.Text = days;
+            CompositionTime.Text = time;
+            FloatingTime.Text = time;
+            OverlayTime.Text = time;
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
