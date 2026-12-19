@@ -19,7 +19,7 @@
             <Grid x:Name="CompositionRoot" Visibility="Collapsed" ClipToBounds="False">
                 <TextBlock x:Name="CompositionChapter" Text="COUNTDOWN  /  A NEW CHAPTER"
                            HorizontalAlignment="Left" VerticalAlignment="Top"
-                           FontSize="12" FontWeight="SemiBold" CharacterSpacing="180"
+                           FontSize="12" FontWeight="SemiBold"
                            Foreground="{DynamicResource CountdownAccentBrush}"
                            Margin="8,8,0,0"/>
                 <TextBlock x:Name="CompositionTitle" TextAlignment="Left"
