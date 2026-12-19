@@ -23,7 +23,8 @@
                            Foreground="{DynamicResource CountdownAccentBrush}"
                            Margin="8,8,0,0"/>
                 <TextBlock x:Name="CompositionTitle" TextAlignment="Left"
-                           TextWrapping="Wrap" FontSize="20" FontWeight="Medium"
+                           TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54"
+                           FontSize="20" FontWeight="Medium"
                            Foreground="{DynamicResource CountdownForegroundBrush}"
                            HorizontalAlignment="Left" VerticalAlignment="Top"
                            Margin="8,36,180,0"/>
@@ -115,7 +116,7 @@
                         <TextBlock x:Name="OverlayTitle" Grid.Row="0"
                                    FontSize="15" FontWeight="Medium"
                                    Foreground="#DCE5F2" TextWrapping="Wrap"
-                                   TextTrimming="CharacterEllipsis" Margin="0,0,0,10"/>
+                                   TextTrimming="CharacterEllipsis" MaxHeight="42" Margin="0,0,0,10"/>
                         <Grid Grid.Row="1">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
