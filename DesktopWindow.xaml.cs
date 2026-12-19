@@ -55,6 +55,7 @@ namespace CountdownDays
         private readonly ScaleTransform _rootScaleTransform = new ScaleTransform(1, 1);
         private bool _positionRestored;
         private double _appliedScale = -1;
+        private int _appliedStyle = -1;
         private string _appliedTextColor;
         private string _appliedAccentColor;
 
@@ -172,7 +173,14 @@ namespace CountdownDays
 
         public void ApplyAppearance(CountdownConfig config)
         {
-            ApplyDesktopStyle(config.DesktopStyle);
+            var style = Math.Max(0, Math.Min(2, config.DesktopStyle));
+            if (style != _appliedStyle)
+            {
+                ApplyDesktopStyle(style);
+                _appliedStyle = style;
+                // A style can change the logical window dimensions even when scale stays the same.
+                _appliedScale = -1;
+            }
             var scale = Math.Max(0.5, Math.Min(2.0, config.UiScale <= 0 ? 1.0 : config.UiScale));
             if (Math.Abs(scale - _appliedScale) > 0.001)
             {
