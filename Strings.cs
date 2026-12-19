@@ -45,6 +45,7 @@ namespace CountdownDays
         public static string DueNotification(string title) => IsEnglish
             ? $"{title} is today."
             : $"{title} 已经到来";
+        public static string CompositionChapter => IsEnglish ? "COUNTDOWN  /  A NEW CHAPTER" : "倒计时  /  开启新的篇章";
         public static string DesktopStyleLabel => IsEnglish ? "Desktop appearance" : "桌面显示样式";
         public static string DesktopStyleDescription => IsEnglish ? "Choose how the countdown blends with your wallpaper" : "选择倒计时与桌面壁纸的融合方式";
         public static string[] DesktopStyleNames => IsEnglish ? new[] { "Wallpaper composition", "Floating widget", "Wallpaper overlay" } : new[] { "壁纸构图式", "悬浮小组件式", "壁纸叠加式" };

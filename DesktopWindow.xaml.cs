@@ -155,7 +155,7 @@ namespace CountdownDays
             OverlayDaysUnit.Text = Strings.DaysUnit;
             FloatingTimeUnit.Text = Strings.TimeUnit;
             OverlayTimeUnit.Text = Strings.TimeUnit;
-            CompositionChapter.Text = "COUNTDOWN  /  A NEW CHAPTER";
+            CompositionChapter.Text = Strings.CompositionChapter;
         }
 
         public void ApplyConfig(CountdownConfig config)
@@ -379,6 +379,7 @@ namespace CountdownDays
 
         private void SetCountdownText(string title, string days, string time)
         {
+            ApplyDayTypography(days);
             CompositionTitle.Text = title;
             FloatingTitle.Text = title;
             OverlayTitle.Text = title;
@@ -388,6 +389,25 @@ namespace CountdownDays
             CompositionTime.Text = time;
             FloatingTime.Text = time;
             OverlayTime.Text = time;
+        }
+
+        private void ApplyDayTypography(string days)
+        {
+            // Keep large day counts inside each composition without changing the
+            // hierarchy for the common one- and two-digit cases.
+            var length = string.IsNullOrEmpty(days) ? 1 : days.Length;
+            var factor = length <= 2 ? 1.0
+                : length == 3 ? 0.84
+                : length == 4 ? 0.70
+                : length == 5 ? 0.58
+                : 0.48;
+
+            CompositionDays.FontSize = 150 * factor;
+            CompositionDays.LineHeight = 154 * factor;
+            FloatingDays.FontSize = 100 * factor;
+            FloatingDays.LineHeight = 104 * factor;
+            OverlayDays.FontSize = 92 * factor;
+            OverlayDays.LineHeight = 96 * factor;
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
