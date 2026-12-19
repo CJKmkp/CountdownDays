@@ -20,6 +20,8 @@ namespace CountdownDays
 
     public class CountdownConfig
     {
+        // 0 wallpaper composition, 1 floating widget, 2 wallpaper overlay.
+        public int DesktopStyle { get; set; } = 1;
         public List<CountdownEntry> Entries { get; set; } = new List<CountdownEntry>();
         public int WindowOpacity { get; set; } = 90;
         public int WindowWidth { get; set; } = 280;
