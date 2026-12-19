@@ -41,7 +41,7 @@
                     Background="#22000000"
                     BorderBrush="#33FFFFFF" BorderThickness="1"
                     Padding="8">
-                <Grid>
+                <Grid x:Name="CountdownGrid">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" MinWidth="120"/>
                         <ColumnDefinition Width="Auto"/>
@@ -51,16 +51,16 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <Viewbox Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,0">
+                    <Viewbox x:Name="DaysNumberContainer" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,0">
                         <TextBlock x:Name="DaysNumberText"
                                    FontSize="120" FontWeight="Bold"
                                    Foreground="{DynamicResource CountdownForegroundBrush}"
                                    Text="0"/>
                     </Viewbox>
 
-                    <Border Grid.Column="1" Width="1" Background="#22FFFFFF" Margin="0,2"/>
+                    <Border x:Name="SeparatorLine" Grid.Column="1" Width="1" Background="#22FFFFFF" Margin="0,2"/>
 
-                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="8,0,0,2">
+                    <StackPanel x:Name="TimePanel" Grid.Column="2" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="8,0,0,2">
                         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
                             <TextBlock x:Name="TimeText"
                                        FontSize="44" FontWeight="SemiBold"
