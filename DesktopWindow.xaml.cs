@@ -146,13 +146,10 @@ namespace CountdownDays
 
         private void HeaderInitialize()
         {
-            TitleText.Text = Strings.Title;
         }
 
         private void ApplyTitles()
         {
-            DaysUnitText.Text = Strings.DaysUnit;
-            TimeUnitText.Text = Strings.TimeUnit;
         }
 
         public void ApplyConfig(CountdownConfig config)
