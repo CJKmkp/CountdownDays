@@ -155,6 +155,7 @@ namespace CountdownDays
             OverlayDaysUnit.Text = Strings.DaysUnit;
             FloatingTimeUnit.Text = Strings.TimeUnit;
             OverlayTimeUnit.Text = Strings.TimeUnit;
+            CompositionChapter.Text = "COUNTDOWN  /  A NEW CHAPTER";
         }
 
         public void ApplyConfig(CountdownConfig config)
@@ -213,31 +214,31 @@ namespace CountdownDays
             switch (style)
             {
                 case 0:
-                    _logicalWidth = 620;
-                    _logicalHeight = 390;
+                    _logicalWidth = 720;
+                    _logicalHeight = 420;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
                     RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(22, 12, 22, 12);
+                    RootBorder.Padding = new Thickness(28, 20, 28, 20);
                     break;
                 case 2:
-                    _logicalWidth = 590;
-                    _logicalHeight = 220;
-                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(142, 8, 16, 24));
-                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(58, 255, 255, 255));
-                    RootBorder.BorderThickness = new Thickness(1);
-                    RootBorder.CornerRadius = new CornerRadius(10);
-                    RootBorder.Padding = new Thickness(22, 18, 22, 18);
+                    _logicalWidth = 650;
+                    _logicalHeight = 260;
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(12);
                     break;
                 default:
                     _logicalWidth = 560;
                     _logicalHeight = 260;
-                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(166, 0, 0, 0));
-                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(51, 255, 255, 255));
+                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(255, 17, 24, 39));
+                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(35, 255, 255, 255));
                     RootBorder.BorderThickness = new Thickness(1);
-                    RootBorder.CornerRadius = new CornerRadius(16);
-                    RootBorder.Padding = new Thickness(20);
+                    RootBorder.CornerRadius = new CornerRadius(20);
+                    RootBorder.Padding = new Thickness(0);
                     break;
             }
 
