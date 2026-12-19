@@ -150,6 +150,11 @@ namespace CountdownDays
 
         private void ApplyTitles()
         {
+            CompositionDaysUnit.Text = Strings.DaysUnit;
+            FloatingDaysUnit.Text = Strings.DaysUnit;
+            OverlayDaysUnit.Text = Strings.DaysUnit;
+            FloatingTimeUnit.Text = Strings.TimeUnit;
+            OverlayTimeUnit.Text = Strings.TimeUnit;
         }
 
         public void ApplyConfig(CountdownConfig config)
