@@ -97,9 +97,17 @@ namespace CountdownDays
         /// <summary>
         /// 立即刷新窗口外观与内容并检查提醒。供设置页等主动调用。
         /// </summary>
-        public void Refresh()
+        /// <summary>
+        /// Applies appearance-only changes without recalculating countdown content or checking notifications.
+        /// </summary>
+        public void RefreshAppearance()
         {
             _desktopWindow?.ApplyAppearance(_config);
+        }
+
+        public void Refresh()
+        {
+            RefreshAppearance();
             _desktopWindow?.Refresh();
             CheckNotifications();
         }
