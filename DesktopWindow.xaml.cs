@@ -295,15 +295,23 @@ namespace CountdownDays
             var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
                 ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
                 : useLight ? Color.FromRgb(0x28,0x75,0x53) : Color.FromRgb(0xA6,0xE9,0xC5);
-            var title = IsCustomColor(config.TextColor, "#FFFFFF")
-                ? (Color)ColorConverter.ConvertFromString(config.TextColor) : primary;
-            FloatingTitle.Foreground = new SolidColorBrush(title);
-            FloatingDays.Foreground = new SolidColorBrush(Color.FromRgb(0x12,0x3B,0x2E));
-            FloatingDaysUnit.Foreground = new SolidColorBrush(Color.FromRgb(0x12,0x3B,0x2E));
-            foreach (var value in new[] { FloatingHours, FloatingMinutes, FloatingSeconds }) value.Foreground = new SolidColorBrush(primary);
-            foreach (var value in new[] { FloatingHoursUnit, FloatingMinutesUnit, FloatingSecondsUnit }) value.Foreground = new SolidColorBrush(secondary);
-            FloatingDate.Foreground = new SolidColorBrush(secondary);
-            FloatingDateMarker.Fill = new SolidColorBrush(accent);
+            var customText = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
+            var titleAndLabels = customText ?? primary;
+            var mutedText = customText ?? secondary;
+
+            // AccentColor is reserved for countdown values; TextColor controls every label.
+            FloatingTitle.Foreground = new SolidColorBrush(titleAndLabels);
+            FloatingDays.Foreground = new SolidColorBrush(accent);
+            FloatingHours.Foreground = new SolidColorBrush(accent);
+            FloatingMinutes.Foreground = new SolidColorBrush(accent);
+            FloatingSeconds.Foreground = new SolidColorBrush(accent);
+            FloatingDaysUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingHoursUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingMinutesUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingSecondsUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingDate.Foreground = new SolidColorBrush(mutedText);
+            FloatingDateMarker.Fill = new SolidColorBrush(secondary);
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
         }
 
