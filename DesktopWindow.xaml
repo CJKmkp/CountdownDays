@@ -183,7 +183,7 @@
                                        Foreground="#FFF3F8FF" TextTrimming="CharacterEllipsis"/>
                             <TextBlock x:Name="OverlayDays" Text="0"
                                        Canvas.Left="19" Canvas.Top="46" Width="144" Height="94"
-                                       FontFamily="Noto Sans" FontSize="82" FontWeight="Light"
+                                       FontFamily="Inter" FontSize="82" FontWeight="Light"
                                        LineHeight="94" Foreground="#FFF4F8FF"/>
                             <TextBlock x:Name="OverlayDaysUnit" Text="天"
                                        Canvas.Left="177" Canvas.Top="105" Width="65" Height="20"
@@ -193,7 +193,7 @@
                                        Canvas.Left="23" Canvas.Top="151" Fill="#6BBFCCFA"/>
                             <TextBlock x:Name="OverlayMeta" Text="2027.01.01"
                                        Canvas.Left="23" Canvas.Top="169" Width="222" Height="15"
-                                       FontFamily="Noto Sans" FontSize="13" FontWeight="Medium"
+                                       FontFamily="Inter" FontSize="13" FontWeight="Medium"
                                        Foreground="#FFE3EBFF"/>
                         </Canvas>
                     </Grid>
