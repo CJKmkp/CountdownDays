@@ -69,9 +69,9 @@
 
             <!-- 02 / Transparent wallpaper widget: text and accent rule float directly over the user's wallpaper. -->
             <Grid x:Name="FloatingRoot" Visibility="Collapsed" ClipToBounds="False">
-                <StackPanel Margin="8,10,8,8" VerticalAlignment="Center" HorizontalAlignment="Stretch">
-                    <TextBlock x:Name="FloatingTitle" Text="Countdown" Height="28"
-                               FontFamily="Noto Sans SC" FontSize="16" FontWeight="Medium"
+                <StackPanel Margin="6" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="FloatingTitle" Text="Countdown" Height="26"
+                               FontFamily="Noto Sans SC" FontSize="18" FontWeight="Medium"
                                TextAlignment="Center" TextTrimming="CharacterEllipsis"
                                Foreground="#F5FAE8">
                         <TextBlock.Effect>
@@ -81,27 +81,27 @@
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                                 VerticalAlignment="Center" Margin="0,1,0,0">
                         <TextBlock x:Name="FloatingDays" Text="0" FontFamily="Noto Sans"
-                                   FontSize="84" FontWeight="Light" LineHeight="96"
+                                   FontSize="116" FontWeight="Light" LineHeight="120"
                                    TextAlignment="Center" Foreground="#C0FF9C">
                             <TextBlock.Effect>
                                 <DropShadowEffect Color="#FF000000" BlurRadius="12" ShadowDepth="1" Opacity="0.30"/>
                             </TextBlock.Effect>
                         </TextBlock>
-                        <TextBlock x:Name="FloatingDaysUnit" Text="days" Margin="5,0,0,13"
+                        <TextBlock x:Name="FloatingDaysUnit" Text="days" Margin="5,0,0,16"
                                    VerticalAlignment="Bottom" FontFamily="Noto Sans"
-                                   FontSize="14" FontWeight="Medium" Foreground="#F5FAE8"/>
+                                   FontSize="20" FontWeight="Medium" Foreground="#F5FAE8"/>
                     </StackPanel>
                     <Rectangle x:Name="FloatingUnderline" Width="44" Height="2"
                                HorizontalAlignment="Center" Margin="0,0,0,7"
                                Fill="#C0FF9C"/>
-                    <TextBlock x:Name="FloatingTime" Text="00:00:00" Height="28"
-                               FontFamily="Noto Sans" FontSize="19" FontWeight="Medium"
+                    <TextBlock x:Name="FloatingTime" Text="00:00:00" Height="32"
+                               FontFamily="Noto Sans" FontSize="27" FontWeight="Medium"
                                TextAlignment="Center" Foreground="#C0FF9C">
                         <TextBlock.Effect>
                             <DropShadowEffect Color="#FF000000" BlurRadius="8" ShadowDepth="1" Opacity="0.24"/>
                         </TextBlock.Effect>
                     </TextBlock>
-                    <TextBlock x:Name="FloatingDate" Text="2027.01.01" Height="18"
+                    <TextBlock x:Name="FloatingDate" Text="2027.01.01" Height="16"
                                Margin="0,2,0,0" FontFamily="Noto Sans"
                                FontSize="11" FontWeight="Medium" TextAlignment="Center"
                                Foreground="#F5FAE8"/>
