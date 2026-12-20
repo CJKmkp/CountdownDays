@@ -500,8 +500,8 @@ namespace CountdownDays
 
             CompositionDays.FontSize = 132 * factor;
             CompositionDays.LineHeight = 180 * factor;
-            FloatingDays.FontSize = 84 * factor;
-            FloatingDays.LineHeight = 96 * factor;
+            FloatingDays.FontSize = 116 * factor;
+            FloatingDays.LineHeight = 120 * factor;
             OverlayDays.FontSize = 82 * factor;
             OverlayDays.LineHeight = 112 * factor;
         }
