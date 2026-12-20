@@ -20,9 +20,6 @@
         <Grid ClipToBounds="True">
             <!-- 01 / Transparent wallpaper composition widget: 242 × 220. -->
             <Grid x:Name="CompositionRoot" Visibility="Collapsed" ClipToBounds="True">
-                <Canvas IsHitTestVisible="False">
-                    <Ellipse x:Name="CompositionGlow" Width="190" Height="190" Canvas.Left="74" Canvas.Top="-46" Opacity="0.72"/>
-                </Canvas>
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="214" Margin="14,18,14,0">
                     <TextBlock x:Name="CompositionTitle" Text="Countdown" Height="24" FontFamily="Noto Sans SC" FontSize="13" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#FFF1F6F4"/>
                     <Grid Height="104" Margin="0,7,0,0">
@@ -160,33 +157,43 @@
 
                 <Border Width="268" Height="211" Margin="310,99,0,0"
                         HorizontalAlignment="Left" VerticalAlignment="Top"
-                        Background="#C9182749" CornerRadius="14">
+                        Background="#C9182749" CornerRadius="14" Padding="22,16,22,15">
                     <Border.Effect>
                         <DropShadowEffect Color="#FF081021" BlurRadius="21" ShadowDepth="7" Opacity="0.28"/>
                     </Border.Effect>
-                    <Grid>
-                        <Border x:Name="OverlayScrim" Background="#14839CF0"
-                                BorderBrush="#54D6E1FF" BorderThickness="1" CornerRadius="14"/>
-                        <Canvas>
-                            <TextBlock x:Name="OverlayTitle" Text="Countdown"
-                                       Canvas.Left="23" Canvas.Top="20" Width="222" Height="20"
-                                       FontFamily="Noto Sans SC" FontSize="17" FontWeight="Medium"
-                                       Foreground="#FFF3F8FF" TextTrimming="CharacterEllipsis"/>
+                    <Grid ClipToBounds="False">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="23"/>
+                            <RowDefinition Height="5"/>
+                            <RowDefinition Height="98"/>
+                            <RowDefinition Height="8"/>
+                            <RowDefinition Height="1"/>
+                            <RowDefinition Height="12"/>
+                            <RowDefinition Height="20"/>
+                        </Grid.RowDefinitions>
+                        <Border x:Name="OverlayScrim" Grid.RowSpan="7" Margin="-22,-16,-22,-15"
+                                Background="#14839CF0" BorderBrush="#54D6E1FF"
+                                BorderThickness="1" CornerRadius="14"/>
+                        <TextBlock x:Name="OverlayTitle" Grid.Row="0" Text="Countdown"
+                                   VerticalAlignment="Center" FontFamily="Noto Sans SC"
+                                   FontSize="17" FontWeight="Medium" Foreground="#FFF3F8FF"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <Grid Grid.Row="2" ClipToBounds="False">
                             <TextBlock x:Name="OverlayDays" Text="0"
-                                       Canvas.Left="19" Canvas.Top="46" Width="144" Height="94"
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                        FontFamily="Inter" FontSize="82" FontWeight="Light"
-                                       LineHeight="94" Foreground="#FFF4F8FF"/>
+                                       Foreground="#FFF4F8FF" TextTrimming="CharacterEllipsis"/>
                             <TextBlock x:Name="OverlayDaysUnit" Text="天"
-                                       Canvas.Left="177" Canvas.Top="105" Width="65" Height="20"
-                                       FontFamily="Noto Sans SC" FontSize="17" FontWeight="Medium"
-                                       Foreground="#FFB1D3FF"/>
-                            <Rectangle x:Name="OverlayDivider" Width="222" Height="1"
-                                       Canvas.Left="23" Canvas.Top="151" Fill="#6BBFCCFA"/>
-                            <TextBlock x:Name="OverlayMeta" Text="2027.01.01"
-                                       Canvas.Left="23" Canvas.Top="169" Width="222" Height="15"
-                                       FontFamily="Inter" FontSize="13" FontWeight="Medium"
-                                       Foreground="#FFE3EBFF"/>
-                        </Canvas>
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                       Margin="0,0,2,13" FontFamily="Noto Sans SC"
+                                       FontSize="17" FontWeight="Medium" Foreground="#FFB1D3FF"/>
+                        </Grid>
+                        <Rectangle x:Name="OverlayDivider" Grid.Row="4" Height="1"
+                                   VerticalAlignment="Center" Fill="#6BBFCCFA"/>
+                        <TextBlock x:Name="OverlayMeta" Grid.Row="6" Text="2027.01.01"
+                                   VerticalAlignment="Center" FontFamily="Inter"
+                                   FontSize="13" FontWeight="Medium" Foreground="#FFE3EBFF"
+                                   TextTrimming="CharacterEllipsis"/>
                     </Grid>
                 </Border>
             </Grid>
