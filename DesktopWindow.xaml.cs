@@ -271,6 +271,12 @@ namespace CountdownDays
 
         private void ApplyWidgetTheme(CountdownConfig config)
         {
+            if (config.DesktopStyle != 1)
+            {
+                SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
+                return;
+            }
+
             var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
             var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
             FloatingBackground.Background = new SolidColorBrush(useLight
