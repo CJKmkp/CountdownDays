@@ -86,121 +86,98 @@
                            Foreground="#FFB5C9C2"/>
             </Grid>
 
-            <!-- 03 / Wallpaper overlay: layered blue silk wallpaper with an acrylic countdown card. -->
+            <!-- 03 / Wallpaper overlay: reproduce the supplied concentric blue-violet ellipse composition. -->
             <Grid x:Name="OverlayRoot" Width="628" Height="389"
                   HorizontalAlignment="Left" VerticalAlignment="Top"
                   Visibility="Collapsed" ClipToBounds="True">
                 <Grid.Background>
-                    <LinearGradientBrush StartPoint="0.08,0" EndPoint="0.92,1">
-                        <GradientStop Color="#FF142750" Offset="0.1159"/>
+                    <LinearGradientBrush MappingMode="Absolute" StartPoint="22.8643,136.648" EndPoint="529.418,430.761">
+                        <GradientStop Color="#FF142750" Offset="0"/>
                         <GradientStop Color="#FF233565" Offset="0.5"/>
-                        <GradientStop Color="#FF273D76" Offset="0.8841"/>
+                        <GradientStop Color="#FF273D76" Offset="1"/>
                     </LinearGradientBrush>
                 </Grid.Background>
                 <Canvas IsHitTestVisible="False" ClipToBounds="True">
-                    <!-- Outer fold -->
-                    <Border Width="555" Height="525" Canvas.Left="138.72" Canvas.Top="-121.7"
-                            RenderTransformOrigin="0.5,0.5">
-                        <Border.RenderTransform><RotateTransform Angle="38"/></Border.RenderTransform>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#FF152760" Offset="0.1261"/>
+                    <!-- Five nested, off-canvas ellipses from the supplied SVG artwork. -->
+                    <Ellipse Width="555" Height="525" Canvas.Left="241.5" Canvas.Top="-6.5"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><RotateTransform Angle="38"/></Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="155.852,26.5666" EndPoint="378.048,508.168">
+                                <GradientStop Color="#FF152760" Offset="0"/>
                                 <GradientStop Color="#FF1D49A5" Offset="0.5"/>
-                                <GradientStop Color="#FF394DC4" Offset="0.8739"/>
+                                <GradientStop Color="#FF394DC4" Offset="1"/>
                             </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
-                    <!-- Fold edge -->
-                    <Border Width="518" Height="440" Canvas.Left="244.46" Canvas.Top="-110.82"
-                            RenderTransformOrigin="0.5,0.5">
-                        <Border.RenderTransform><RotateTransform Angle="38"/></Border.RenderTransform>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#FF101959" Offset="0.1261"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="518" Height="440" Canvas.Left="325" Canvas.Top="2"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><RotateTransform Angle="38"/></Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="145.462,22.2653" EndPoint="318.565,440.095">
+                                <GradientStop Color="#FF101959" Offset="0"/>
                                 <GradientStop Color="#FF3563D3" Offset="0.5"/>
-                                <GradientStop Color="#FF8A93FF" Offset="0.8739"/>
+                                <GradientStop Color="#FF8A93FF" Offset="1"/>
                             </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
-                    <!-- Silk highlight -->
-                    <Border Width="435" Height="344" Canvas.Left="361.71" Canvas.Top="-75.44"
-                            RenderTransformOrigin="0.5,0.5">
-                        <Border.RenderTransform><RotateTransform Angle="38"/></Border.RenderTransform>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#FF202276" Offset="0.1261"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="435" Height="344" Canvas.Left="421.5" Canvas.Top="22"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><RotateTransform Angle="38"/></Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="122.154,17.4074" EndPoint="250.659,350.578">
+                                <GradientStop Color="#FF202276" Offset="0"/>
                                 <GradientStop Color="#FF6267E1" Offset="0.5"/>
-                                <GradientStop Color="#FFB8B7FF" Offset="0.8739"/>
+                                <GradientStop Color="#FFB8B7FF" Offset="1"/>
                             </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
-                    <!-- Inner shadow -->
-                    <Border Width="380" Height="261" Canvas.Left="474.93" Canvas.Top="-59.81"
-                            RenderTransformOrigin="0.5,0.5">
-                        <Border.RenderTransform><RotateTransform Angle="38"/></Border.RenderTransform>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#FF1C286D" Offset="0.1261"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="380" Height="261" Canvas.Left="515" Canvas.Top="29.5"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><RotateTransform Angle="38"/></Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="106.71,13.2074" EndPoint="194.173,274.297">
+                                <GradientStop Color="#FF1C286D" Offset="0"/>
                                 <GradientStop Color="#FF384BBD" Offset="0.5"/>
-                                <GradientStop Color="#FF8586EA" Offset="0.8739"/>
+                                <GradientStop Color="#FF8586EA" Offset="1"/>
                             </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
-                    <!-- Inner rim -->
-                    <Border Width="314" Height="196" Canvas.Left="567.95" Canvas.Top="-40.88"
-                            RenderTransformOrigin="0.5,0.5">
-                        <Border.RenderTransform><RotateTransform Angle="38"/></Border.RenderTransform>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#FF2F3692" Offset="0.1261"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="314" Height="196" Canvas.Left="595" Canvas.Top="35"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><RotateTransform Angle="38"/></Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="88.176,9.9182" EndPoint="148.935,209.491">
+                                <GradientStop Color="#FF2F3692" Offset="0"/>
                                 <GradientStop Color="#FF6977F2" Offset="0.5"/>
-                                <GradientStop Color="#FFB6CCFF" Offset="0.8739"/>
+                                <GradientStop Color="#FFB6CCFF" Offset="1"/>
                             </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
+                        </Ellipse.Fill>
+                    </Ellipse>
                 </Canvas>
 
-                <Border Width="268" Height="211" Margin="310,99,0,0"
-                        HorizontalAlignment="Left" VerticalAlignment="Top"
-                        Background="#C9182749" CornerRadius="14" Padding="22,16,22,15">
-                    <Border.Effect>
-                        <DropShadowEffect Color="#FF081021" BlurRadius="21" ShadowDepth="7" Opacity="0.28"/>
-                    </Border.Effect>
-                    <Grid ClipToBounds="False">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="23"/>
-                            <RowDefinition Height="5"/>
-                            <RowDefinition Height="98"/>
-                            <RowDefinition Height="8"/>
-                            <RowDefinition Height="1"/>
-                            <RowDefinition Height="12"/>
-                            <RowDefinition Height="20"/>
-                        </Grid.RowDefinitions>
-                        <Border x:Name="OverlayScrim" Grid.RowSpan="7" Margin="-22,-16,-22,-15"
-                                Background="#14839CF0" BorderBrush="#54D6E1FF"
-                                BorderThickness="1" CornerRadius="14"/>
-                        <TextBlock x:Name="OverlayTitle" Grid.Row="0" Text="Countdown"
-                                   VerticalAlignment="Center" FontFamily="Noto Sans SC"
-                                   FontSize="17" FontWeight="Medium" Foreground="#FFF3F8FF"
-                                   TextTrimming="CharacterEllipsis"/>
-                        <Grid Grid.Row="2" ClipToBounds="False">
-                            <TextBlock x:Name="OverlayDays" Text="0"
-                                       HorizontalAlignment="Left" VerticalAlignment="Center"
-                                       FontFamily="Inter" FontSize="82" FontWeight="Light"
-                                       Foreground="#FFF4F8FF" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock x:Name="OverlayDaysUnit" Text="天"
-                                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                       Margin="0,0,2,13" FontFamily="Noto Sans SC"
-                                       FontSize="17" FontWeight="Medium" Foreground="#FFB1D3FF"/>
-                        </Grid>
-                        <Rectangle x:Name="OverlayDivider" Grid.Row="4" Height="1"
-                                   VerticalAlignment="Center" Fill="#6BBFCCFA"/>
-                        <TextBlock x:Name="OverlayMeta" Grid.Row="6" Text="2027.01.01"
-                                   VerticalAlignment="Center" FontFamily="Inter"
-                                   FontSize="13" FontWeight="Medium" Foreground="#FFE3EBFF"
-                                   TextTrimming="CharacterEllipsis"/>
-                    </Grid>
-                </Border>
+                <!-- Left-aligned typography follows the reference artboard; the Windows taskbar remains native. -->
+                <TextBlock x:Name="OverlayTitle" Text="UNTIL THE NEXT CHAPTER"
+                           Width="300" Height="20" Margin="38,102,0,0"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           FontFamily="Inter" FontSize="14" FontWeight="SemiBold"
+                           CharacterSpacing="80" Foreground="#FFDCE9FF"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="OverlayDays" Text="203"
+                           Width="218" Height="108" Margin="39,137,0,0"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           FontFamily="Inter" FontSize="120" FontWeight="Light"
+                           Foreground="#FFF3F8FF" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="OverlayDaysUnit" Text="DAYS"
+                           Width="72" Height="24" Margin="250,208,0,0"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           FontFamily="Inter" FontSize="16" FontWeight="SemiBold"
+                           Foreground="#FFA9D4FF"/>
+                <TextBlock x:Name="OverlayMeta" Text="09 JUL 2027   •   08:14:32"
+                           Width="360" Height="24" Margin="38,269,0,0"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           FontFamily="Inter" FontSize="16" FontWeight="Medium"
+                           Foreground="#FFDCE9FF" TextTrimming="CharacterEllipsis"/>
             </Grid>
         </Grid>
     </Border>
