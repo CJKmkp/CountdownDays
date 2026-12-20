@@ -167,7 +167,7 @@
                     </Border>
                 </Canvas>
 
-                <Border Width="268" Height="211" Canvas.Left="310" Canvas.Top="99"
+                <Border Width="268" Height="211" Margin="310,99,0,0"
                         HorizontalAlignment="Left" VerticalAlignment="Top"
                         Background="#C9182749" CornerRadius="14">
                     <Border.Effect>
