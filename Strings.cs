@@ -56,15 +56,15 @@ namespace CountdownDays
         public static string[] FloatingThemeNames => IsEnglish
             ? new[] { "Automatic (wallpaper)", "Dark wallpaper", "Light wallpaper" }
             : new[] { "自动（根据壁纸）", "深色壁纸", "浅色壁纸" };
-        public static string[] DesktopStyleNames => IsEnglish ? new[] { "Wallpaper composition", "Floating widget", "Wallpaper overlay" } : new[] { "壁纸构图式", "悬浮小组件式", "壁纸叠加式" };
+        public static string[] DesktopStyleNames => IsEnglish ? new[] { "Wallpaper widget", "Floating widget", "Wallpaper overlay" } : new[] { "壁纸小组件式", "悬浮小组件式", "壁纸叠加式" };
         public static string OpacityLabel => IsEnglish ? "Window opacity" : "窗口透明度";
         public static string ScaleLabel => IsEnglish ? "UI scale" : "界面缩放";
         public static string TextColorLabel => IsEnglish ? "Text color" : "文字颜色";
         public static string AccentColorLabel => IsEnglish ? "Accent color" : "强调颜色";
         public static string OpacityDescription => IsEnglish ? "Opacity of the desktop widget" : "桌面小窗口的透明程度";
         public static string ScaleDescription => IsEnglish ? "Scales the whole widget, keeping its layout intact" : "整体缩放桌面小窗口，布局不变形";
-        public static string TextColorDescription => IsEnglish ? "Main text color of the countdown" : "倒计时主体文字的颜色";
-        public static string AccentColorDescription => IsEnglish ? "Color of the day / time unit labels" : "天 / 时分秒单位标签的颜色";
+        public static string TextColorDescription => IsEnglish ? "Color of the title, labels and target date" : "标题、单位和目标日期等辅助文字的颜色";
+        public static string AccentColorDescription => IsEnglish ? "Color of the countdown numbers and accent line" : "倒计时数字与强调线的颜色";
         public static string Reset => IsEnglish ? "Reset" : "恢复默认";
         public static string Hex => IsEnglish ? "HEX" : "HEX";
         public static string ColorPickerPresets => IsEnglish ? "Preset colors" : "预设颜色";
