@@ -353,9 +353,6 @@ namespace CountdownDays
             CompositionGlow.Fill = new SolidColorBrush(useLight
                 ? Color.FromArgb(0x35, 0x56, 0xA8, 0x87)
                 : Color.FromArgb(0x45, 0x4E, 0xC9, 0xB2));
-            CompositionRibbonOne.Opacity = useLight ? 0.48 : 0.78;
-            CompositionRibbonTwo.Opacity = useLight ? 0.42 : 0.70;
-            CompositionRibbonThree.Opacity = useLight ? 0.36 : 0.62;
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
         }
 
