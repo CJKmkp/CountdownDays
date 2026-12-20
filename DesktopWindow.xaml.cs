@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.IO;
+using System.Globalization;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -560,7 +561,11 @@ namespace CountdownDays
             FloatingSeconds.Text = seconds;
             CompositionDate.Text = date;
             FloatingDate.Text = date;
-            OverlayMeta.Text = date;
+            var overlayDate = DateTime.TryParseExact(date, "yyyy.MM.dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var targetDate)
+                ? targetDate.ToString("dd MMM yyyy", CultureInfo.InvariantCulture).ToUpperInvariant()
+                : date;
+            OverlayMeta.Text = $"{overlayDate}   •   {DateTime.Now:HH:mm:ss}";
         }
 
         private void ApplyDayTypography(string days)
@@ -578,8 +583,12 @@ namespace CountdownDays
             CompositionDays.LineHeight = 100 * factor;
             FloatingDays.FontSize = 74 * factor;
             FloatingDays.LineHeight = 101 * factor;
-            OverlayDays.FontSize = 82 * factor;
-            OverlayDays.LineHeight = 112 * factor;
+            // Match the reference's left-aligned day-count column.
+            OverlayDays.FontSize = length <= 3 ? 120
+                : length == 4 ? 92
+                : length == 5 ? 76
+                : 64;
+            OverlayDays.ClearValue(TextBlock.LineHeightProperty);
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
