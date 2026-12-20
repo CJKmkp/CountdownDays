@@ -348,15 +348,13 @@ namespace CountdownDays
             brightness = 0;
             try
             {
-                var decoder = BitmapDecoder.Create(new Uri(path), BitmapCreateOptions.IgnoreColorProfile,
-                    BitmapCacheOption.OnLoad);
-                var frame = decoder.Frames.FirstOrDefault();
-                if (frame == null || frame.PixelWidth <= 0 || frame.PixelHeight <= 0)
-                    return false;
-
-                var scaled = new TransformedBitmap(frame, new ScaleTransform(
-                    16.0 / frame.PixelWidth, 16.0 / frame.PixelHeight));
-                var pixels = new FormatConvertedBitmap(scaled, PixelFormats.Bgra32, null, 0);
+                var thumbnail = new BitmapImage();
+                thumbnail.BeginInit();
+                thumbnail.UriSource = new Uri(path);
+                thumbnail.DecodePixelWidth = 16;
+                thumbnail.CacheOption = BitmapCacheOption.OnLoad;
+                thumbnail.EndInit();
+                var pixels = new FormatConvertedBitmap(thumbnail, PixelFormats.Bgra32, null, 0);
                 var data = new byte[16 * 16 * 4];
                 pixels.CopyPixels(data, 16 * 4, 0);
                 double total = 0;
