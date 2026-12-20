@@ -102,7 +102,7 @@ namespace CountdownDays
         {
             if (_plugin == null || _isInitializing || DesktopStyleCombo.SelectedIndex < 0) return;
             _plugin.Config.DesktopStyle = DesktopStyleCombo.SelectedIndex;
-            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 1
+            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 0 || DesktopStyleCombo.SelectedIndex == 1
                 ? Visibility.Visible : Visibility.Collapsed;
             _plugin.SaveConfig();
             _plugin.Refresh();
