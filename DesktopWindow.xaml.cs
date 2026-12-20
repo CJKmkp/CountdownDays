@@ -350,9 +350,6 @@ namespace CountdownDays
             CompositionTime.Foreground = new SolidColorBrush(accent);
             CompositionDate.Foreground = new SolidColorBrush(customText ?? secondary);
             CompositionAccentLine.Fill = new SolidColorBrush(accent);
-            CompositionGlow.Fill = new SolidColorBrush(useLight
-                ? Color.FromArgb(0x35, 0x56, 0xA8, 0x87)
-                : Color.FromArgb(0x45, 0x4E, 0xC9, 0xB2));
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
         }
 
