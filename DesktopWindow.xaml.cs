@@ -157,9 +157,6 @@ namespace CountdownDays
         {
             CompositionDaysUnit.Text = Strings.DaysUnit;
             FloatingDaysUnit.Text = Strings.DaysUnit;
-            FloatingHoursUnit.Text = Strings.HoursUnit;
-            FloatingMinutesUnit.Text = Strings.MinutesUnit;
-            FloatingSecondsUnit.Text = Strings.SecondsUnit;
             OverlayDaysUnit.Text = Strings.DaysUnit;
         }
 
@@ -229,8 +226,8 @@ namespace CountdownDays
                     break;
                 case 1:
                     // Match the 652 × 500 wallpaper-widget artboard.
-                    _logicalWidth = 560;
-                    _logicalHeight = 260;
+                    _logicalWidth = 242;
+                    _logicalHeight = 220;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
@@ -279,39 +276,34 @@ namespace CountdownDays
                 SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
                 return;
             }
+
             var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
             var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
-            FloatingBackground.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xF6,0xFA,0xF7) : Color.FromRgb(0x16,0x23,0x23));
-            FloatingBackground.BorderBrush = new SolidColorBrush(useLight ? Color.FromRgb(0xE2,0xEC,0xE6) : Color.FromRgb(0x3C,0x50,0x4D));
-            FloatingHeaderSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
-            FloatingFooterSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
-            FloatingDaysTile.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xCC,0xF1,0xDA) : Color.FromRgb(0xA6,0xE9,0xC5));
-            var tile = new SolidColorBrush(useLight ? Color.FromRgb(0xEA,0xF1,0xED) : Color.FromRgb(0x21,0x33,0x30));
-            var tileBorder = new SolidColorBrush(useLight ? Color.FromRgb(0xD7,0xE4,0xDC) : Color.FromRgb(0x3B,0x51,0x4C));
-            foreach (var item in new[] { FloatingHoursTile, FloatingMinutesTile, FloatingSecondsTile })
-            { item.Background = tile; item.BorderBrush = tileBorder; }
-            var primary = useLight ? Color.FromRgb(0x17,0x2C,0x25) : Color.FromRgb(0xEF,0xF8,0xF4);
-            var secondary = useLight ? Color.FromRgb(0x46,0x5F,0x55) : Color.FromRgb(0xB5,0xC9,0xC2);
+            var primary = useLight ? Color.FromRgb(0x20, 0x35, 0x31) : Color.FromRgb(0xF1, 0xF7, 0xF4);
+            var secondary = useLight ? Color.FromRgb(0x3E, 0x5A, 0x51) : Color.FromRgb(0xD7, 0xE6, 0xE1);
             var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
                 ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
-                : useLight ? Color.FromRgb(0x28,0x75,0x53) : Color.FromRgb(0xA6,0xE9,0xC5);
+                : useLight ? Color.FromRgb(0x258, 0x9B, 0x70) : Color.FromRgb(0xA6, 0xE9, 0xC5);
             var customText = IsCustomColor(config.TextColor, "#FFFFFF")
                 ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
-            var titleAndLabels = customText ?? primary;
+            var text = customText ?? primary;
             var mutedText = customText ?? secondary;
 
-            // AccentColor is reserved for countdown values; TextColor controls every label.
-            FloatingTitle.Foreground = new SolidColorBrush(titleAndLabels);
+            FloatingTitle.Foreground = new SolidColorBrush(text);
             FloatingDays.Foreground = new SolidColorBrush(accent);
-            FloatingHours.Foreground = new SolidColorBrush(accent);
-            FloatingMinutes.Foreground = new SolidColorBrush(accent);
-            FloatingSeconds.Foreground = new SolidColorBrush(accent);
             FloatingDaysUnit.Foreground = new SolidColorBrush(mutedText);
-            FloatingHoursUnit.Foreground = new SolidColorBrush(mutedText);
-            FloatingMinutesUnit.Foreground = new SolidColorBrush(mutedText);
-            FloatingSecondsUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingTime.Foreground = new SolidColorBrush(accent);
             FloatingDate.Foreground = new SolidColorBrush(mutedText);
-            FloatingDateMarker.Fill = new SolidColorBrush(secondary);
+            FloatingAccentLine.Fill = new SolidColorBrush(accent);
+
+            // Keep the ribbon artwork subtle so the countdown remains legible on both
+            // light and dark wallpapers without introducing an opaque card surface.
+            FloatingGlow.Fill = new SolidColorBrush(useLight
+                ? Color.FromArgb(0x35, 0x56, 0xA8, 0x87)
+                : Color.FromArgb(0x45, 0x4E, 0xC9, 0xB2));
+            FloatingRibbonOne.Opacity = useLight ? 0.48 : 0.78;
+            FloatingRibbonTwo.Opacity = useLight ? 0.42 : 0.70;
+            FloatingRibbonThree.Opacity = useLight ? 0.36 : 0.62;
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
         }
 
@@ -500,9 +492,7 @@ namespace CountdownDays
             CompositionDays.Text = days;
             FloatingDays.Text = days;
             OverlayDays.Text = days;
-            FloatingHours.Text = hours;
-            FloatingMinutes.Text = minutes;
-            FloatingSeconds.Text = seconds;
+            FloatingTime.Text = $"{hours}:{minutes}:{seconds}";
             CompositionDate.Text = date;
             FloatingDate.Text = date;
             OverlayMeta.Text = date;
@@ -521,8 +511,8 @@ namespace CountdownDays
 
             CompositionDays.FontSize = 132 * factor;
             CompositionDays.LineHeight = 180 * factor;
-            FloatingDays.FontSize = 74 * factor;
-            FloatingDays.LineHeight = 101 * factor;
+            FloatingDays.FontSize = 88 * factor;
+            FloatingDays.LineHeight = 100 * factor;
             OverlayDays.FontSize = 82 * factor;
             OverlayDays.LineHeight = 112 * factor;
         }
