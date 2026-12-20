@@ -227,8 +227,8 @@ namespace CountdownDays
                     RootBorder.Padding = new Thickness(0);
                     break;
                 case 2:
-                    _logicalWidth = 660;
-                    _logicalHeight = 650;
+                    _logicalWidth = 628;
+                    _logicalHeight = 389;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
@@ -285,6 +285,11 @@ namespace CountdownDays
             if (config.DesktopStyle == 0)
             {
                 ApplyCompositionTheme(config);
+                return;
+            }
+            if (config.DesktopStyle == 2)
+            {
+                ApplyOverlayTheme(config);
                 return;
             }
             if (config.DesktopStyle != 1)
@@ -352,6 +357,21 @@ namespace CountdownDays
             CompositionRibbonTwo.Opacity = useLight ? 0.42 : 0.70;
             CompositionRibbonThree.Opacity = useLight ? 0.36 : 0.62;
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
+        }
+
+        private void ApplyOverlayTheme(CountdownConfig config)
+        {
+            var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
+                ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
+                : Color.FromRgb(0xF4, 0xF8, 0xFF);
+            var customText = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
+
+            OverlayTitle.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xF3, 0xF8, 0xFF));
+            OverlayDays.Foreground = new SolidColorBrush(accent);
+            OverlayDaysUnit.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xB1, 0xD3, 0xFF));
+            OverlayMeta.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xE3, 0xEB, 0xFF));
+            SetColorResource("CountdownAccentBrush", config.AccentColor, 0xF4, 0xF8, 0xFF);
         }
 
         private static bool IsCustomColor(string value, string defaultValue)
