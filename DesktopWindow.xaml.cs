@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.IO;
+using System.Globalization;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -218,9 +219,17 @@ namespace CountdownDays
             switch (style)
             {
                 case 0:
+                    _logicalWidth = 242;
+                    _logicalHeight = 220;
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(0);
+                    break;
                 case 2:
-                    _logicalWidth = 660;
-                    _logicalHeight = 650;
+                    _logicalWidth = 628;
+                    _logicalHeight = 389;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
@@ -274,6 +283,16 @@ namespace CountdownDays
 
         private void ApplyWidgetTheme(CountdownConfig config)
         {
+            if (config.DesktopStyle == 0)
+            {
+                ApplyCompositionTheme(config);
+                return;
+            }
+            if (config.DesktopStyle == 2)
+            {
+                ApplyOverlayTheme(config);
+                return;
+            }
             if (config.DesktopStyle != 1)
             {
                 SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
@@ -313,6 +332,41 @@ namespace CountdownDays
             FloatingDate.Foreground = new SolidColorBrush(mutedText);
             FloatingDateMarker.Fill = new SolidColorBrush(secondary);
             SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
+        }
+
+        private void ApplyCompositionTheme(CountdownConfig config)
+        {
+            var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
+            var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
+            var primary = useLight ? Color.FromRgb(0x20, 0x35, 0x31) : Color.FromRgb(0xF1, 0xF7, 0xF4);
+            var secondary = useLight ? Color.FromRgb(0x3E, 0x5A, 0x51) : Color.FromRgb(0xD7, 0xE6, 0xE1);
+            var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
+                ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
+                : useLight ? Color.FromRgb(0x25, 0x9B, 0x70) : Color.FromRgb(0xA6, 0xE9, 0xC5);
+            var customText = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
+            CompositionTitle.Foreground = new SolidColorBrush(customText ?? primary);
+            CompositionDays.Foreground = new SolidColorBrush(accent);
+            CompositionDaysUnit.Foreground = new SolidColorBrush(customText ?? secondary);
+            CompositionTime.Foreground = new SolidColorBrush(accent);
+            CompositionDate.Foreground = new SolidColorBrush(customText ?? secondary);
+            CompositionAccentLine.Fill = new SolidColorBrush(accent);
+            SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
+        }
+
+        private void ApplyOverlayTheme(CountdownConfig config)
+        {
+            var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
+                ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
+                : Color.FromRgb(0xF4, 0xF8, 0xFF);
+            var customText = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
+
+            OverlayTitle.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xF3, 0xF8, 0xFF));
+            OverlayDays.Foreground = new SolidColorBrush(accent);
+            OverlayDaysUnit.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xB1, 0xD3, 0xFF));
+            OverlayMeta.Foreground = new SolidColorBrush(customText ?? Color.FromRgb(0xE3, 0xEB, 0xFF));
+            SetColorResource("CountdownAccentBrush", config.AccentColor, 0xF4, 0xF8, 0xFF);
         }
 
         private static bool IsCustomColor(string value, string defaultValue)
@@ -459,7 +513,8 @@ namespace CountdownDays
         public void Refresh()
         {
             if (_plugin == null) return;
-            if (_plugin.Config.DesktopStyle == 1 && _plugin.Config.FloatingWidgetTheme == 0
+            if ((_plugin.Config.DesktopStyle == 0 || _plugin.Config.DesktopStyle == 1)
+                && _plugin.Config.FloatingWidgetTheme == 0
                 && DateTime.Now - _lastAutoThemeCheck >= TimeSpan.FromSeconds(30))
                 ApplyWidgetTheme(_plugin.Config);
             var entries = _plugin.Config.Entries
@@ -494,18 +549,23 @@ namespace CountdownDays
         private void SetCountdownText(string title, string days, string hours, string minutes, string seconds, string date)
         {
             ApplyDayTypography(days);
-            CompositionCaption.Text = title;
+            CompositionTitle.Text = title;
             FloatingTitle.Text = title;
             OverlayTitle.Text = title;
             CompositionDays.Text = days;
             FloatingDays.Text = days;
             OverlayDays.Text = days;
+            CompositionTime.Text = $"{hours}:{minutes}:{seconds}";
             FloatingHours.Text = hours;
             FloatingMinutes.Text = minutes;
             FloatingSeconds.Text = seconds;
             CompositionDate.Text = date;
             FloatingDate.Text = date;
-            OverlayMeta.Text = date;
+            var overlayDate = DateTime.TryParseExact(date, "yyyy.MM.dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var targetDate)
+                ? targetDate.ToString("dd MMM yyyy", CultureInfo.InvariantCulture).ToUpperInvariant()
+                : date;
+            OverlayMeta.Text = $"{overlayDate}   •   {DateTime.Now:HH:mm:ss}";
         }
 
         private void ApplyDayTypography(string days)
@@ -519,12 +579,16 @@ namespace CountdownDays
                 : length == 5 ? 0.58
                 : 0.48;
 
-            CompositionDays.FontSize = 132 * factor;
-            CompositionDays.LineHeight = 180 * factor;
+            CompositionDays.FontSize = 88 * factor;
+            CompositionDays.LineHeight = 100 * factor;
             FloatingDays.FontSize = 74 * factor;
             FloatingDays.LineHeight = 101 * factor;
-            OverlayDays.FontSize = 82 * factor;
-            OverlayDays.LineHeight = 112 * factor;
+            // Match the reference's left-aligned day-count column.
+            OverlayDays.FontSize = length <= 3 ? 120
+                : length == 4 ? 92
+                : length == 5 ? 76
+                : 64;
+            OverlayDays.ClearValue(TextBlock.LineHeightProperty);
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

@@ -32,7 +32,7 @@ namespace CountdownDays
             DesktopStyleCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.DesktopStyle));
             FloatingThemeCombo.ItemsSource = Strings.FloatingThemeNames;
             FloatingThemeCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.FloatingWidgetTheme));
-            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 1
+            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 0 || DesktopStyleCombo.SelectedIndex == 1
                 ? Visibility.Visible : Visibility.Collapsed;
             OpacitySlider.Value = plugin.Config.WindowOpacity > 0 ? plugin.Config.WindowOpacity : 90;
             ScaleSlider.Value = plugin.Config.UiScale > 0 ? plugin.Config.UiScale : 1.0;
@@ -102,7 +102,7 @@ namespace CountdownDays
         {
             if (_plugin == null || _isInitializing || DesktopStyleCombo.SelectedIndex < 0) return;
             _plugin.Config.DesktopStyle = DesktopStyleCombo.SelectedIndex;
-            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 1
+            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 0 || DesktopStyleCombo.SelectedIndex == 1
                 ? Visibility.Visible : Visibility.Collapsed;
             _plugin.SaveConfig();
             _plugin.Refresh();
