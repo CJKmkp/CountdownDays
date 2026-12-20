@@ -283,7 +283,7 @@ namespace CountdownDays
             var secondary = useLight ? Color.FromRgb(0x3E, 0x5A, 0x51) : Color.FromRgb(0xD7, 0xE6, 0xE1);
             var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
                 ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
-                : useLight ? Color.FromRgb(0x258, 0x9B, 0x70) : Color.FromRgb(0xA6, 0xE9, 0xC5);
+                : useLight ? Color.FromRgb(0x25, 0x9B, 0x70) : Color.FromRgb(0xA6, 0xE9, 0xC5);
             var customText = IsCustomColor(config.TextColor, "#FFFFFF")
                 ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
             var text = customText ?? primary;
