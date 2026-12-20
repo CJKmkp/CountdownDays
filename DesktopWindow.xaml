@@ -98,52 +98,107 @@
                            Foreground="#FFB5C9C2"/>
             </Grid>
 
-            <!-- 03 / Wallpaper overlay: warm landscape with a compact translucent information scrim. -->
-            <Grid x:Name="OverlayRoot" Visibility="Collapsed" ClipToBounds="True">
-                <Border Background="#FF29332B"/>
-                <Ellipse Width="560" Height="430" HorizontalAlignment="Left"
-                         VerticalAlignment="Top" Margin="-100,-100,0,0"
-                         Fill="#80B8C28C"/>
-                <Ellipse Width="260" Height="260" HorizontalAlignment="Left"
-                         VerticalAlignment="Top" Margin="390,80,0,0"
-                         Fill="#3DE8CF91"/>
-                <Path Data="M0,500 C110,420 220,450 320,390 C440,320 520,380 660,300 L660,650 L0,650 Z"
-                      Fill="#E6122924" Stretch="Fill"/>
-                <TextBlock Text="03  /  WALLPAPER OVERLAY"
-                           HorizontalAlignment="Left" VerticalAlignment="Top"
-                           Margin="32,28,0,0" FontFamily="Noto Sans"
-                           FontSize="11" FontWeight="Bold" Foreground="#F0F0D1" Opacity="0.82"/>
-                <Border Width="310" Height="220" HorizontalAlignment="Left"
-                        VerticalAlignment="Top" Margin="310,200,0,0"
-                        Background="#57060F0D" CornerRadius="18"
-                        BorderBrush="#35FFFFFF" BorderThickness="1">
+            <!-- 03 / Wallpaper overlay: layered blue silk wallpaper with an acrylic countdown card. -->
+            <Grid x:Name="OverlayRoot" Width="628" Height="389"
+                  HorizontalAlignment="Left" VerticalAlignment="Top"
+                  Visibility="Collapsed" ClipToBounds="True">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0.08,0" EndPoint="0.92,1">
+                        <GradientStop Color="#FF14223C" Offset="0.1159"/>
+                        <GradientStop Color="#FF233766" Offset="0.5"/>
+                        <GradientStop Color="#FF273462" Offset="0.8841"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+                <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                    <Border Width="680" Height="500" Canvas.Left="-18.65" Canvas.Top="9.03"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-23"/></Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF15347B" Offset="0.1261"/>
+                                <GradientStop Color="#FF2D4BB1" Offset="0.5"/>
+                                <GradientStop Color="#FF5975E3" Offset="0.8739"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="620" Height="451" Canvas.Left="42.53" Canvas.Top="68.3"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-23"/></Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF232367" Offset="0.1261"/>
+                                <GradientStop Color="#FF3D57D0" Offset="0.5"/>
+                                <GradientStop Color="#FF8F90FC" Offset="0.8739"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="550" Height="390" Canvas.Left="147.67" Canvas.Top="129.05"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-23"/></Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF243587" Offset="0.1261"/>
+                                <GradientStop Color="#FF6979FE" Offset="0.5"/>
+                                <GradientStop Color="#FFBCB5FC" Offset="0.8739"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="474" Height="310" Canvas.Left="265.28" Canvas.Top="201.72"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-23"/></Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF16286C" Offset="0.1261"/>
+                                <GradientStop Color="#FF3349AF" Offset="0.5"/>
+                                <GradientStop Color="#FF8274E4" Offset="0.8739"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="375" Height="237" Canvas.Left="386.1" Canvas.Top="273.66"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-23"/></Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF2B3487" Offset="0.1261"/>
+                                <GradientStop Color="#FF677FFF" Offset="0.5"/>
+                                <GradientStop Color="#FFC2BCFD" Offset="0.8739"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Canvas>
+
+                <Border Width="268" Height="211" Canvas.Left="310" Canvas.Top="99"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Background="#C9182749" CornerRadius="14">
                     <Border.Effect>
-                        <DropShadowEffect Color="#FF000000" BlurRadius="24" ShadowDepth="8" Opacity="0.24"/>
+                        <DropShadowEffect Color="#FF081021" BlurRadius="21" ShadowDepth="7" Opacity="0.28"/>
                     </Border.Effect>
+                    <Grid>
+                        <Border x:Name="OverlayScrim" Background="#14839CF0"
+                                BorderBrush="#54D6E1FF" BorderThickness="1" CornerRadius="14"/>
+                        <Canvas>
+                            <TextBlock x:Name="OverlayTitle" Text="Countdown"
+                                       Canvas.Left="23" Canvas.Top="20" Width="222" Height="20"
+                                       FontFamily="Noto Sans SC" FontSize="17" FontWeight="Medium"
+                                       Foreground="#FFF3F8FF" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="OverlayDays" Text="0"
+                                       Canvas.Left="19" Canvas.Top="46" Width="144" Height="94"
+                                       FontFamily="Noto Sans" FontSize="82" FontWeight="Light"
+                                       LineHeight="94" Foreground="#FFF4F8FF"/>
+                            <TextBlock x:Name="OverlayDaysUnit" Text="天"
+                                       Canvas.Left="177" Canvas.Top="105" Width="65" Height="20"
+                                       FontFamily="Noto Sans SC" FontSize="17" FontWeight="Medium"
+                                       Foreground="#FFB1D3FF"/>
+                            <Rectangle x:Name="OverlayDivider" Width="222" Height="1"
+                                       Canvas.Left="23" Canvas.Top="151" Fill="#6BBFCCFA"/>
+                            <TextBlock x:Name="OverlayMeta" Text="2027.01.01"
+                                       Canvas.Left="23" Canvas.Top="169" Width="222" Height="15"
+                                       FontFamily="Noto Sans" FontSize="13" FontWeight="Medium"
+                                       Foreground="#FFE3EBFF"/>
+                        </Canvas>
+                    </Grid>
                 </Border>
-                <TextBlock x:Name="OverlayTitle" Text="Countdown to your next milestone"
-                           HorizontalAlignment="Left" VerticalAlignment="Top"
-                           Margin="338,226,0,0" Width="250" Height="20"
-                           FontFamily="Noto Sans" FontSize="15" FontWeight="Medium"
-                           Foreground="#F5FAE8" TextTrimming="CharacterEllipsis"/>
-                <TextBlock x:Name="OverlayDays" Text="0"
-                           HorizontalAlignment="Left" VerticalAlignment="Top"
-                           Margin="334,250,0,0" Width="220" Height="112"
-                           FontFamily="Noto Sans" FontSize="82" FontWeight="Bold"
-                           Foreground="#FCFCED"/>
-                <TextBlock x:Name="OverlayDaysUnit" Text="days"
-                           HorizontalAlignment="Left" VerticalAlignment="Top"
-                           Margin="520,318,0,0" FontFamily="Noto Sans"
-                           FontSize="17" FontWeight="Medium"
-                           Foreground="{DynamicResource CountdownAccentBrush}"/>
-                <Rectangle Width="250" Height="1" HorizontalAlignment="Left"
-                           VerticalAlignment="Top" Margin="338,360,0,0"
-                           Fill="#52D9EBD4"/>
-                <TextBlock x:Name="OverlayMeta" Text="2027.01.01"
-                           HorizontalAlignment="Left" VerticalAlignment="Top"
-                           Margin="338,378,0,0" Width="260" Height="16"
-                           FontFamily="Noto Sans" FontSize="12" FontWeight="Medium"
-                           Foreground="#EDEDE3"/>
+            </Grid>
             </Grid>
         </Grid>
     </Border>
