@@ -161,7 +161,7 @@
                            Width="300" Height="20" Margin="38,102,0,0"
                            HorizontalAlignment="Left" VerticalAlignment="Top"
                            FontFamily="Inter" FontSize="14" FontWeight="SemiBold"
-                           CharacterSpacing="80" Foreground="#FFDCE9FF"
+ Foreground="#FFDCE9FF"
                            TextTrimming="CharacterEllipsis"/>
                 <TextBlock x:Name="OverlayDays" Text="203"
                            Width="218" Height="108" Margin="39,137,0,0"
