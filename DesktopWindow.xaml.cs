@@ -214,30 +214,15 @@ namespace CountdownDays
             switch (style)
             {
                 case 0:
-                    _logicalWidth = 720;
-                    _logicalHeight = 420;
-                    RootBorder.Background = Brushes.Transparent;
-                    RootBorder.BorderBrush = Brushes.Transparent;
-                    RootBorder.BorderThickness = new Thickness(0);
-                    RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(28, 20, 28, 20);
-                    break;
+                case 1:
                 case 2:
-                    _logicalWidth = 650;
-                    _logicalHeight = 260;
+                    // All three compositions share the 660 × 650 design frame.
+                    _logicalWidth = 660;
+                    _logicalHeight = 650;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
                     RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(12);
-                    break;
-                default:
-                    _logicalWidth = 560;
-                    _logicalHeight = 260;
-                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(255, 17, 24, 39));
-                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(35, 255, 255, 255));
-                    RootBorder.BorderThickness = new Thickness(1);
-                    RootBorder.CornerRadius = new CornerRadius(20);
                     RootBorder.Padding = new Thickness(0);
                     break;
             }
@@ -350,7 +335,7 @@ namespace CountdownDays
                 .ToList();
             if (entries.Count == 0)
             {
-                SetCountdownText(Strings.Title, "—", "—");
+                SetCountdownText(Strings.Title, "—", "—", "—");
                 return;
             }
 
@@ -374,21 +359,22 @@ namespace CountdownDays
                 days = diff.Days.ToString();
                 time = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
             }
-            SetCountdownText(title, days, time);
+            SetCountdownText(title, days, time, target.ToString("yyyy.MM.dd"));
         }
 
-        private void SetCountdownText(string title, string days, string time)
+        private void SetCountdownText(string title, string days, string time, string date)
         {
             ApplyDayTypography(days);
-            CompositionTitle.Text = title;
+            CompositionCaption.Text = title;
             FloatingTitle.Text = title;
             OverlayTitle.Text = title;
             CompositionDays.Text = days;
             FloatingDays.Text = days;
             OverlayDays.Text = days;
-            CompositionTime.Text = time;
+            CompositionDate.Text = date;
+            FloatingDate.Text = date;
+            OverlayMeta.Text = date;
             FloatingTime.Text = time;
-            OverlayTime.Text = time;
         }
 
         private void ApplyDayTypography(string days)
@@ -402,12 +388,12 @@ namespace CountdownDays
                 : length == 5 ? 0.58
                 : 0.48;
 
-            CompositionDays.FontSize = 150 * factor;
-            CompositionDays.LineHeight = 154 * factor;
+            CompositionDays.FontSize = 132 * factor;
+            CompositionDays.LineHeight = 180 * factor;
             FloatingDays.FontSize = 100 * factor;
-            FloatingDays.LineHeight = 104 * factor;
-            OverlayDays.FontSize = 92 * factor;
-            OverlayDays.LineHeight = 96 * factor;
+            FloatingDays.LineHeight = 136 * factor;
+            OverlayDays.FontSize = 82 * factor;
+            OverlayDays.LineHeight = 112 * factor;
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
