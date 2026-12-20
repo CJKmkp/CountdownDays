@@ -48,6 +48,11 @@ namespace CountdownDays
         public static string CompositionChapter => IsEnglish ? "COUNTDOWN  /  A NEW CHAPTER" : "倒计时  /  开启新的篇章";
         public static string DesktopStyleLabel => IsEnglish ? "Desktop appearance" : "桌面显示样式";
         public static string DesktopStyleDescription => IsEnglish ? "Choose how the countdown blends with your wallpaper" : "选择倒计时与桌面壁纸的融合方式";
+        public static string FloatingThemeLabel => IsEnglish ? "Wallpaper widget theme" : "壁纸小组件主题";
+        public static string FloatingThemeDescription => IsEnglish ? "Auto samples wallpaper brightness, or choose a palette manually" : "自动根据壁纸亮度选择，也可以手动指定配色";
+        public static string[] FloatingThemeNames => IsEnglish
+            ? new[] { "Automatic (wallpaper)", "Dark wallpaper", "Light wallpaper" }
+            : new[] { "自动（根据壁纸）", "深色壁纸", "浅色壁纸" };
         public static string[] DesktopStyleNames => IsEnglish ? new[] { "Wallpaper composition", "Floating widget", "Wallpaper overlay" } : new[] { "壁纸构图式", "悬浮小组件式", "壁纸叠加式" };
         public static string OpacityLabel => IsEnglish ? "Window opacity" : "窗口透明度";
         public static string ScaleLabel => IsEnglish ? "UI scale" : "界面缩放";

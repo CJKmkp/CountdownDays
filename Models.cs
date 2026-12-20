@@ -22,6 +22,8 @@ namespace CountdownDays
     {
         // 0 wallpaper composition, 1 floating widget, 2 wallpaper overlay.
         public int DesktopStyle { get; set; } = 1;
+        // 0 auto-detect wallpaper brightness, 1 dark wallpaper, 2 light wallpaper.
+        public int FloatingWidgetTheme { get; set; } = 0;
         public List<CountdownEntry> Entries { get; set; } = new List<CountdownEntry>();
         public int WindowOpacity { get; set; } = 90;
         public int WindowWidth { get; set; } = 280;

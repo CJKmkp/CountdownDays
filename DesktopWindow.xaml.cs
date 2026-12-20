@@ -1,11 +1,14 @@
 using System;
 using System.Linq;
+using System.IO;
+using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace CountdownDays
@@ -58,6 +61,8 @@ namespace CountdownDays
         private int _appliedStyle = -1;
         private string _appliedTextColor;
         private string _appliedAccentColor;
+        private DateTime _lastAutoThemeCheck = DateTime.MinValue;
+        private bool _autoLightTheme;
 
         public DesktopWindow(CountdownDaysPlugin plugin)
         {
@@ -195,10 +200,9 @@ namespace CountdownDays
             }
 
             if (config.AccentColor != _appliedAccentColor)
-            {
-                SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
                 _appliedAccentColor = config.AccentColor;
-            }
+
+            ApplyWidgetTheme(config);
         }
 
         private void ApplyDesktopStyle(int style)
@@ -211,11 +215,19 @@ namespace CountdownDays
             switch (style)
             {
                 case 0:
-                case 1:
                 case 2:
-                    // All three compositions share the 660 × 650 design frame.
                     _logicalWidth = 660;
                     _logicalHeight = 650;
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
+                    RootBorder.Padding = new Thickness(0);
+                    break;
+                case 1:
+                    // Match the 652 × 500 wallpaper-widget artboard.
+                    _logicalWidth = 652;
+                    _logicalHeight = 500;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
@@ -254,6 +266,114 @@ namespace CountdownDays
 
             _rootScaleTransform.ScaleX = scale;
             _rootScaleTransform.ScaleY = scale;
+        }
+
+
+        private void ApplyWidgetTheme(CountdownConfig config)
+        {
+            var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
+            var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
+            FloatingBackground.Background = new SolidColorBrush(useLight
+                ? Color.FromRgb(0xC7, 0xD6, 0xC7)
+                : Color.FromRgb(0x0E, 0x1F, 0x30));
+            FloatingAurora.Fill = new SolidColorBrush(useLight
+                ? Color.FromArgb(191, 250, 227, 176)
+                : Color.FromArgb(71, 31, 107, 122));
+            FloatingBlueHaze.Fill = new SolidColorBrush(useLight
+                ? Color.FromArgb(89, 82, 135, 99)
+                : Color.FromArgb(82, 41, 61, 140));
+            FloatingMoon.Fill = new SolidColorBrush(useLight
+                ? Color.FromArgb(140, 255, 255, 242)
+                : Color.FromArgb(46, 107, 166, 171));
+
+            var defaultText = useLight ? "#0F211C" : "#F0FCF7";
+            var defaultSecondary = useLight ? "#1F3D33" : "#CCF0EB";
+            var defaultMuted = useLight ? "#294538" : "#D4E6E6";
+            var defaultAccent = useLight ? "#296340" : "#C2FFA6";
+            var textColor = IsCustomColor(config.TextColor, "#FFFFFF") ? config.TextColor : defaultText;
+            var accentColor = IsCustomColor(config.AccentColor, "#C0FF9C") ? config.AccentColor : defaultAccent;
+            SetColorResource("CountdownWidgetPrimaryBrush", textColor, 0xF0, 0xFC, 0xF7);
+            SetColorResource("CountdownWidgetSecondaryBrush", defaultSecondary, 0xCC, 0xF0, 0xEB);
+            SetColorResource("CountdownWidgetMutedBrush", defaultMuted, 0xD4, 0xE6, 0xE6);
+            SetColorResource("CountdownAccentBrush", accentColor, 0xC2, 0xFF, 0xA6);
+            FloatingDate.Foreground = new SolidColorBrush(useLight
+                ? Color.FromArgb(199, 41, 69, 56)
+                : Color.FromArgb(194, 212, 230, 230));
+        }
+
+        private static bool IsCustomColor(string value, string defaultValue)
+        {
+            return !string.IsNullOrWhiteSpace(value)
+                && !string.Equals(value, defaultValue, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private bool ResolveAutomaticWidgetTheme()
+        {
+            if (DateTime.Now - _lastAutoThemeCheck < TimeSpan.FromSeconds(30))
+                return _autoLightTheme;
+
+            _lastAutoThemeCheck = DateTime.Now;
+            try
+            {
+                var wallpaper = Registry.GetValue(
+                    @"HKEY_CURRENT_USER\Control Panel\Desktop", "WallPaper", null) as string;
+                if (!string.IsNullOrWhiteSpace(wallpaper) && File.Exists(wallpaper)
+                    && TryGetWallpaperBrightness(wallpaper, out var brightness))
+                {
+                    _autoLightTheme = brightness >= 0.52;
+                    return _autoLightTheme;
+                }
+            }
+            catch
+            {
+                // Fall back to the Windows app theme if wallpaper sampling is unavailable.
+            }
+
+            try
+            {
+                var appsUseLightTheme = Registry.GetValue(
+                    @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+                    "AppsUseLightTheme", 0);
+                _autoLightTheme = Convert.ToInt32(appsUseLightTheme) == 1;
+            }
+            catch
+            {
+                _autoLightTheme = false;
+            }
+            return _autoLightTheme;
+        }
+
+        private static bool TryGetWallpaperBrightness(string path, out double brightness)
+        {
+            brightness = 0;
+            try
+            {
+                var decoder = BitmapDecoder.Create(new Uri(path), BitmapCreateOptions.IgnoreColorProfile,
+                    BitmapCacheOption.OnLoad);
+                var frame = decoder.Frames.FirstOrDefault();
+                if (frame == null || frame.PixelWidth <= 0 || frame.PixelHeight <= 0)
+                    return false;
+
+                var scaled = new TransformedBitmap(frame, new ScaleTransform(
+                    16.0 / frame.PixelWidth, 16.0 / frame.PixelHeight));
+                var pixels = new FormatConvertedBitmap(scaled, PixelFormats.Bgra32, null, 0);
+                var data = new byte[16 * 16 * 4];
+                pixels.CopyPixels(data, 16 * 4, 0);
+                double total = 0;
+                for (var i = 0; i < data.Length; i += 4)
+                {
+                    var blue = data[i] / 255.0;
+                    var green = data[i + 1] / 255.0;
+                    var red = data[i + 2] / 255.0;
+                    total += 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+                }
+                brightness = total / (16 * 16);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private void SetColorResource(string key, string colorText, byte r, byte g, byte b)
@@ -327,6 +447,9 @@ namespace CountdownDays
         public void Refresh()
         {
             if (_plugin == null) return;
+            if (_plugin.Config.DesktopStyle == 1 && _plugin.Config.FloatingWidgetTheme == 0
+                && DateTime.Now - _lastAutoThemeCheck >= TimeSpan.FromSeconds(30))
+                ApplyWidgetTheme(_plugin.Config);
             var entries = _plugin.Config.Entries
                 .Where(entry => entry != null && !string.IsNullOrWhiteSpace(entry.Id))
                 .ToList();
