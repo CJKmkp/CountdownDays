@@ -157,6 +157,9 @@ namespace CountdownDays
         {
             CompositionDaysUnit.Text = Strings.DaysUnit;
             FloatingDaysUnit.Text = Strings.DaysUnit;
+            FloatingHoursUnit.Text = Strings.HoursUnit;
+            FloatingMinutesUnit.Text = Strings.MinutesUnit;
+            FloatingSecondsUnit.Text = Strings.SecondsUnit;
             OverlayDaysUnit.Text = Strings.DaysUnit;
         }
 
@@ -226,8 +229,8 @@ namespace CountdownDays
                     break;
                 case 1:
                     // Match the 652 × 500 wallpaper-widget artboard.
-                    _logicalWidth = 652;
-                    _logicalHeight = 500;
+                    _logicalWidth = 560;
+                    _logicalHeight = 260;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
@@ -276,35 +279,32 @@ namespace CountdownDays
                 SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
                 return;
             }
-
             var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
             var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
-            FloatingBackground.Background = new SolidColorBrush(useLight
-                ? Color.FromRgb(0xC7, 0xD6, 0xC7)
-                : Color.FromRgb(0x0E, 0x1F, 0x30));
-            FloatingAurora.Fill = new SolidColorBrush(useLight
-                ? Color.FromArgb(191, 250, 227, 176)
-                : Color.FromArgb(71, 31, 107, 122));
-            FloatingBlueHaze.Fill = new SolidColorBrush(useLight
-                ? Color.FromArgb(89, 82, 135, 99)
-                : Color.FromArgb(82, 41, 61, 140));
-            FloatingMoon.Fill = new SolidColorBrush(useLight
-                ? Color.FromArgb(140, 255, 255, 242)
-                : Color.FromArgb(46, 107, 166, 171));
-
-            var defaultText = useLight ? "#0F211C" : "#F0FCF7";
-            var defaultSecondary = useLight ? "#1F3D33" : "#CCF0EB";
-            var defaultMuted = useLight ? "#294538" : "#D4E6E6";
-            var defaultAccent = useLight ? "#296340" : "#C2FFA6";
-            var textColor = IsCustomColor(config.TextColor, "#FFFFFF") ? config.TextColor : defaultText;
-            var accentColor = IsCustomColor(config.AccentColor, "#C0FF9C") ? config.AccentColor : defaultAccent;
-            SetColorResource("CountdownWidgetPrimaryBrush", textColor, 0xF0, 0xFC, 0xF7);
-            SetColorResource("CountdownWidgetSecondaryBrush", defaultSecondary, 0xCC, 0xF0, 0xEB);
-            SetColorResource("CountdownWidgetMutedBrush", defaultMuted, 0xD4, 0xE6, 0xE6);
-            SetColorResource("CountdownAccentBrush", accentColor, 0xC2, 0xFF, 0xA6);
-            FloatingDate.Foreground = new SolidColorBrush(useLight
-                ? Color.FromArgb(199, 41, 69, 56)
-                : Color.FromArgb(194, 212, 230, 230));
+            FloatingBackground.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xF6,0xFA,0xF7) : Color.FromRgb(0x16,0x23,0x23));
+            FloatingBackground.BorderBrush = new SolidColorBrush(useLight ? Color.FromRgb(0xE2,0xEC,0xE6) : Color.FromRgb(0x3C,0x50,0x4D));
+            FloatingHeaderSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
+            FloatingFooterSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
+            FloatingDaysTile.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xCC,0xF1,0xDA) : Color.FromRgb(0xA6,0xE9,0xC5));
+            var tile = new SolidColorBrush(useLight ? Color.FromRgb(0xEA,0xF1,0xED) : Color.FromRgb(0x21,0x33,0x30));
+            var tileBorder = new SolidColorBrush(useLight ? Color.FromRgb(0xD7,0xE4,0xDC) : Color.FromRgb(0x3B,0x51,0x4C));
+            foreach (var item in new[] { FloatingHoursTile, FloatingMinutesTile, FloatingSecondsTile })
+            { item.Background = tile; item.BorderBrush = tileBorder; }
+            var primary = useLight ? Color.FromRgb(0x17,0x2C,0x25) : Color.FromRgb(0xEF,0xF8,0xF4);
+            var secondary = useLight ? Color.FromRgb(0x46,0x5F,0x55) : Color.FromRgb(0xB5,0xC9,0xC2);
+            var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
+                ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
+                : useLight ? Color.FromRgb(0x28,0x75,0x53) : Color.FromRgb(0xA6,0xE9,0xC5);
+            var title = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color)ColorConverter.ConvertFromString(config.TextColor) : primary;
+            FloatingTitle.Foreground = new SolidColorBrush(title);
+            FloatingDays.Foreground = new SolidColorBrush(Color.FromRgb(0x12,0x3B,0x2E));
+            FloatingDaysUnit.Foreground = new SolidColorBrush(Color.FromRgb(0x12,0x3B,0x2E));
+            foreach (var value in new[] { FloatingHours, FloatingMinutes, FloatingSeconds }) value.Foreground = new SolidColorBrush(primary);
+            foreach (var value in new[] { FloatingHoursUnit, FloatingMinutesUnit, FloatingSecondsUnit }) value.Foreground = new SolidColorBrush(secondary);
+            FloatingDate.Foreground = new SolidColorBrush(secondary);
+            FloatingDateMarker.Fill = new SolidColorBrush(accent);
+            SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
         }
 
         private static bool IsCustomColor(string value, string defaultValue)
@@ -455,38 +455,35 @@ namespace CountdownDays
                 && DateTime.Now - _lastAutoThemeCheck >= TimeSpan.FromSeconds(30))
                 ApplyWidgetTheme(_plugin.Config);
             var entries = _plugin.Config.Entries
-                .Where(entry => entry != null && !string.IsNullOrWhiteSpace(entry.Id))
-                .ToList();
+                .Where(entry => entry != null && !string.IsNullOrWhiteSpace(entry.Id)).ToList();
             if (entries.Count == 0)
             {
-                SetCountdownText(Strings.Title, "—", "—", "—");
+                SetCountdownText(Strings.Title, "—", "00", "00", "00", "—");
                 return;
             }
-
             var now = DateTimeOffset.Now;
             var entry = entries.FirstOrDefault(a => a.Id == _plugin.Config.SelectedEntryId)
                 ?? CountdownCalculator.Sort(entries, now).First();
             var target = CountdownCalculator.ResolveTarget(entry, now);
             var diff = target - now;
-            var title = entry.Kind == CountdownKind.Anniversary
-                ? string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title)
-                : string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
-            string days;
-            string time;
+            var title = entry.Title;
+            string days, hours, minutes, seconds;
             if (diff < TimeSpan.Zero)
             {
                 days = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
-                time = Strings.Due;
+                hours = minutes = seconds = "00";
             }
             else
             {
-                days = diff.Days.ToString();
-                time = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
+                days = ((int)Math.Floor(diff.TotalDays)).ToString();
+                hours = diff.Hours.ToString("D2");
+                minutes = diff.Minutes.ToString("D2");
+                seconds = diff.Seconds.ToString("D2");
             }
-            SetCountdownText(title, days, time, target.ToString("yyyy.MM.dd"));
+            SetCountdownText(title, days, hours, minutes, seconds, target.ToString("yyyy.MM.dd"));
         }
 
-        private void SetCountdownText(string title, string days, string time, string date)
+        private void SetCountdownText(string title, string days, string hours, string minutes, string seconds, string date)
         {
             ApplyDayTypography(days);
             CompositionCaption.Text = title;
@@ -495,10 +492,12 @@ namespace CountdownDays
             CompositionDays.Text = days;
             FloatingDays.Text = days;
             OverlayDays.Text = days;
+            FloatingHours.Text = hours;
+            FloatingMinutes.Text = minutes;
+            FloatingSeconds.Text = seconds;
             CompositionDate.Text = date;
             FloatingDate.Text = date;
             OverlayMeta.Text = date;
-            FloatingTime.Text = time;
         }
 
         private void ApplyDayTypography(string days)
@@ -514,8 +513,8 @@ namespace CountdownDays
 
             CompositionDays.FontSize = 132 * factor;
             CompositionDays.LineHeight = 180 * factor;
-            FloatingDays.FontSize = 100 * factor;
-            FloatingDays.LineHeight = 136 * factor;
+            FloatingDays.FontSize = 74 * factor;
+            FloatingDays.LineHeight = 101 * factor;
             OverlayDays.FontSize = 82 * factor;
             OverlayDays.LineHeight = 112 * factor;
         }

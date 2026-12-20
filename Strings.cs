@@ -27,6 +27,9 @@ namespace CountdownDays
         public static string Today => IsEnglish ? "Today" : "今天";
         public static string Empty => IsEnglish ? "No entry yet." : "暂无目标，点添加添加第一个。";
         public static string DaysUnit => IsEnglish ? "days" : "天";
+        public static string HoursUnit => IsEnglish ? "HRS" : "时";
+        public static string MinutesUnit => IsEnglish ? "MIN" : "分";
+        public static string SecondsUnit => IsEnglish ? "SEC" : "秒";
         public static string TimeUnit => IsEnglish ? "HH:MM:SS" : "时:分:秒";
         public static string TimeFormat => IsEnglish ? "{0:D2}h : {1:D2}m : {2:D2}s" : "{0:D2} 时 : {1:D2} 分 : {2:D2} 秒";
         public static string CountdownTitleFormat => IsEnglish
