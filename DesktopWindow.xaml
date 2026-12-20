@@ -22,16 +22,6 @@
             <Grid x:Name="CompositionRoot" Visibility="Collapsed" ClipToBounds="True">
                 <Canvas IsHitTestVisible="False">
                     <Ellipse x:Name="CompositionGlow" Width="190" Height="190" Canvas.Left="74" Canvas.Top="-46" Opacity="0.72"/>
-                    <Path x:Name="CompositionRibbonOne" Data="M-34,18 C18,-10 57,-2 101,27 C145,56 193,46 278,4 L278,63 C207,100 151,105 98,76 C52,50 9,63 -34,96 Z" Opacity="0.82">
-                        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#8065D7C0" Offset="0"/><GradientStop Color="#284B9BC5" Offset="0.52"/><GradientStop Color="#0065D7C0" Offset="1"/></LinearGradientBrush></Path.Fill>
-                    </Path>
-                    <Path x:Name="CompositionRibbonTwo" Data="M-38,103 C28,57 70,65 119,95 C166,124 213,107 279,72 L279,126 C216,159 160,177 106,145 C61,118 20,130 -38,166 Z" Opacity="0.72">
-                        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8"><GradientStop Color="#B04D9C9A" Offset="0"/><GradientStop Color="#5867B6D0" Offset="0.56"/><GradientStop Color="#0067B6D0" Offset="1"/></LinearGradientBrush></Path.Fill>
-                    </Path>
-                    <Path x:Name="CompositionRibbonThree" Data="M-28,176 C30,135 72,142 116,166 C161,190 213,181 270,149 L270,210 C205,235 156,244 103,213 C55,185 12,202 -28,226 Z" Opacity="0.64">
-                        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#8065D7C0" Offset="0"/><GradientStop Color="#3A4B9BC5" Offset="0.6"/><GradientStop Color="#0065D7C0" Offset="1"/></LinearGradientBrush></Path.Fill>
-                    </Path>
-                </Canvas>
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="214" Margin="14,18,14,0">
                     <TextBlock x:Name="CompositionTitle" Text="Countdown" Height="24" FontFamily="Noto Sans SC" FontSize="13" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#FFF1F6F4"/>
                     <Grid Height="104" Margin="0,7,0,0">
