@@ -30,6 +30,10 @@ namespace CountdownDays
             _isInitializing = true;
             DesktopStyleCombo.ItemsSource = Strings.DesktopStyleNames;
             DesktopStyleCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.DesktopStyle));
+            FloatingThemeCombo.ItemsSource = Strings.FloatingThemeNames;
+            FloatingThemeCombo.SelectedIndex = Math.Max(0, Math.Min(2, plugin.Config.FloatingWidgetTheme));
+            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 1
+                ? Visibility.Visible : Visibility.Collapsed;
             OpacitySlider.Value = plugin.Config.WindowOpacity > 0 ? plugin.Config.WindowOpacity : 90;
             ScaleSlider.Value = plugin.Config.UiScale > 0 ? plugin.Config.UiScale : 1.0;
             OpacityValueText.Text = $"{OpacitySlider.Value:0}%";
@@ -98,8 +102,18 @@ namespace CountdownDays
         {
             if (_plugin == null || _isInitializing || DesktopStyleCombo.SelectedIndex < 0) return;
             _plugin.Config.DesktopStyle = DesktopStyleCombo.SelectedIndex;
+            FloatingThemeCard.Visibility = DesktopStyleCombo.SelectedIndex == 1
+                ? Visibility.Visible : Visibility.Collapsed;
             _plugin.SaveConfig();
             _plugin.Refresh();
+        }
+
+        private void FloatingThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_plugin == null || _isInitializing || FloatingThemeCombo.SelectedIndex < 0) return;
+            _plugin.Config.FloatingWidgetTheme = FloatingThemeCombo.SelectedIndex;
+            _plugin.SaveConfig();
+            _plugin.RefreshAppearance();
         }
 
         // ---------------- 滑块 ----------------

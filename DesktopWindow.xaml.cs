@@ -1,11 +1,14 @@
 using System;
 using System.Linq;
+using System.IO;
+using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace CountdownDays
@@ -58,6 +61,8 @@ namespace CountdownDays
         private int _appliedStyle = -1;
         private string _appliedTextColor;
         private string _appliedAccentColor;
+        private DateTime _lastAutoThemeCheck = DateTime.MinValue;
+        private bool _autoLightTheme;
 
         public DesktopWindow(CountdownDaysPlugin plugin)
         {
@@ -152,10 +157,10 @@ namespace CountdownDays
         {
             CompositionDaysUnit.Text = Strings.DaysUnit;
             FloatingDaysUnit.Text = Strings.DaysUnit;
+            FloatingHoursUnit.Text = Strings.HoursUnit;
+            FloatingMinutesUnit.Text = Strings.MinutesUnit;
+            FloatingSecondsUnit.Text = Strings.SecondsUnit;
             OverlayDaysUnit.Text = Strings.DaysUnit;
-            FloatingTimeUnit.Text = Strings.TimeUnit;
-            OverlayTimeUnit.Text = Strings.TimeUnit;
-            CompositionChapter.Text = Strings.CompositionChapter;
         }
 
         public void ApplyConfig(CountdownConfig config)
@@ -198,10 +203,9 @@ namespace CountdownDays
             }
 
             if (config.AccentColor != _appliedAccentColor)
-            {
-                SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
                 _appliedAccentColor = config.AccentColor;
-            }
+
+            ApplyWidgetTheme(config);
         }
 
         private void ApplyDesktopStyle(int style)
@@ -214,30 +218,23 @@ namespace CountdownDays
             switch (style)
             {
                 case 0:
-                    _logicalWidth = 720;
-                    _logicalHeight = 420;
-                    RootBorder.Background = Brushes.Transparent;
-                    RootBorder.BorderBrush = Brushes.Transparent;
-                    RootBorder.BorderThickness = new Thickness(0);
-                    RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(28, 20, 28, 20);
-                    break;
                 case 2:
-                    _logicalWidth = 650;
-                    _logicalHeight = 260;
+                    _logicalWidth = 660;
+                    _logicalHeight = 650;
                     RootBorder.Background = Brushes.Transparent;
                     RootBorder.BorderBrush = Brushes.Transparent;
                     RootBorder.BorderThickness = new Thickness(0);
                     RootBorder.CornerRadius = new CornerRadius(0);
-                    RootBorder.Padding = new Thickness(12);
+                    RootBorder.Padding = new Thickness(0);
                     break;
-                default:
+                case 1:
+                    // Match the 652 × 500 wallpaper-widget artboard.
                     _logicalWidth = 560;
                     _logicalHeight = 260;
-                    RootBorder.Background = new SolidColorBrush(Color.FromArgb(255, 17, 24, 39));
-                    RootBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(35, 255, 255, 255));
-                    RootBorder.BorderThickness = new Thickness(1);
-                    RootBorder.CornerRadius = new CornerRadius(20);
+                    RootBorder.Background = Brushes.Transparent;
+                    RootBorder.BorderBrush = Brushes.Transparent;
+                    RootBorder.BorderThickness = new Thickness(0);
+                    RootBorder.CornerRadius = new CornerRadius(0);
                     RootBorder.Padding = new Thickness(0);
                     break;
             }
@@ -272,6 +269,123 @@ namespace CountdownDays
 
             _rootScaleTransform.ScaleX = scale;
             _rootScaleTransform.ScaleY = scale;
+        }
+
+
+        private void ApplyWidgetTheme(CountdownConfig config)
+        {
+            if (config.DesktopStyle != 1)
+            {
+                SetColorResource("CountdownAccentBrush", config.AccentColor, 0xC0, 0xFF, 0x9C);
+                return;
+            }
+            var theme = Math.Max(0, Math.Min(2, config.FloatingWidgetTheme));
+            var useLight = theme == 2 || (theme == 0 && ResolveAutomaticWidgetTheme());
+            FloatingBackground.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xF6,0xFA,0xF7) : Color.FromRgb(0x16,0x23,0x23));
+            FloatingBackground.BorderBrush = new SolidColorBrush(useLight ? Color.FromRgb(0xE2,0xEC,0xE6) : Color.FromRgb(0x3C,0x50,0x4D));
+            FloatingHeaderSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
+            FloatingFooterSeparator.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xD2,0xE1,0xD9) : Color.FromRgb(0x39,0x4D,0x48));
+            FloatingDaysTile.Background = new SolidColorBrush(useLight ? Color.FromRgb(0xCC,0xF1,0xDA) : Color.FromRgb(0xA6,0xE9,0xC5));
+            var tile = new SolidColorBrush(useLight ? Color.FromRgb(0xEA,0xF1,0xED) : Color.FromRgb(0x21,0x33,0x30));
+            var tileBorder = new SolidColorBrush(useLight ? Color.FromRgb(0xD7,0xE4,0xDC) : Color.FromRgb(0x3B,0x51,0x4C));
+            foreach (var item in new[] { FloatingHoursTile, FloatingMinutesTile, FloatingSecondsTile })
+            { item.Background = tile; item.BorderBrush = tileBorder; }
+            var primary = useLight ? Color.FromRgb(0x17,0x2C,0x25) : Color.FromRgb(0xEF,0xF8,0xF4);
+            var secondary = useLight ? Color.FromRgb(0x46,0x5F,0x55) : Color.FromRgb(0xB5,0xC9,0xC2);
+            var accent = IsCustomColor(config.AccentColor, "#C0FF9C")
+                ? (Color)ColorConverter.ConvertFromString(config.AccentColor)
+                : useLight ? Color.FromRgb(0x28,0x75,0x53) : Color.FromRgb(0xA6,0xE9,0xC5);
+            var customText = IsCustomColor(config.TextColor, "#FFFFFF")
+                ? (Color?)ColorConverter.ConvertFromString(config.TextColor) : null;
+            var titleAndLabels = customText ?? primary;
+            var mutedText = customText ?? secondary;
+
+            // AccentColor is reserved for countdown values; TextColor controls every label.
+            FloatingTitle.Foreground = new SolidColorBrush(titleAndLabels);
+            FloatingDays.Foreground = new SolidColorBrush(accent);
+            FloatingHours.Foreground = new SolidColorBrush(accent);
+            FloatingMinutes.Foreground = new SolidColorBrush(accent);
+            FloatingSeconds.Foreground = new SolidColorBrush(accent);
+            FloatingDaysUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingHoursUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingMinutesUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingSecondsUnit.Foreground = new SolidColorBrush(mutedText);
+            FloatingDate.Foreground = new SolidColorBrush(mutedText);
+            FloatingDateMarker.Fill = new SolidColorBrush(secondary);
+            SetColorResource("CountdownAccentBrush", config.AccentColor, 0xA6, 0xE9, 0xC5);
+        }
+
+        private static bool IsCustomColor(string value, string defaultValue)
+        {
+            return !string.IsNullOrWhiteSpace(value)
+                && !string.Equals(value, defaultValue, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private bool ResolveAutomaticWidgetTheme()
+        {
+            if (DateTime.Now - _lastAutoThemeCheck < TimeSpan.FromSeconds(30))
+                return _autoLightTheme;
+
+            _lastAutoThemeCheck = DateTime.Now;
+            try
+            {
+                var wallpaper = Registry.GetValue(
+                    @"HKEY_CURRENT_USER\Control Panel\Desktop", "WallPaper", null) as string;
+                if (!string.IsNullOrWhiteSpace(wallpaper) && File.Exists(wallpaper)
+                    && TryGetWallpaperBrightness(wallpaper, out var brightness))
+                {
+                    _autoLightTheme = brightness >= 0.52;
+                    return _autoLightTheme;
+                }
+            }
+            catch
+            {
+                // Fall back to the Windows app theme if wallpaper sampling is unavailable.
+            }
+
+            try
+            {
+                var appsUseLightTheme = Registry.GetValue(
+                    @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+                    "AppsUseLightTheme", 0);
+                _autoLightTheme = Convert.ToInt32(appsUseLightTheme) == 1;
+            }
+            catch
+            {
+                _autoLightTheme = false;
+            }
+            return _autoLightTheme;
+        }
+
+        private static bool TryGetWallpaperBrightness(string path, out double brightness)
+        {
+            brightness = 0;
+            try
+            {
+                var thumbnail = new BitmapImage();
+                thumbnail.BeginInit();
+                thumbnail.UriSource = new Uri(path);
+                thumbnail.DecodePixelWidth = 16;
+                thumbnail.CacheOption = BitmapCacheOption.OnLoad;
+                thumbnail.EndInit();
+                var pixels = new FormatConvertedBitmap(thumbnail, PixelFormats.Bgra32, null, 0);
+                var data = new byte[16 * 16 * 4];
+                pixels.CopyPixels(data, 16 * 4, 0);
+                double total = 0;
+                for (var i = 0; i < data.Length; i += 4)
+                {
+                    var blue = data[i] / 255.0;
+                    var green = data[i + 1] / 255.0;
+                    var red = data[i + 2] / 255.0;
+                    total += 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+                }
+                brightness = total / (16 * 16);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private void SetColorResource(string key, string colorText, byte r, byte g, byte b)
@@ -345,50 +459,53 @@ namespace CountdownDays
         public void Refresh()
         {
             if (_plugin == null) return;
+            if (_plugin.Config.DesktopStyle == 1 && _plugin.Config.FloatingWidgetTheme == 0
+                && DateTime.Now - _lastAutoThemeCheck >= TimeSpan.FromSeconds(30))
+                ApplyWidgetTheme(_plugin.Config);
             var entries = _plugin.Config.Entries
-                .Where(entry => entry != null && !string.IsNullOrWhiteSpace(entry.Id))
-                .ToList();
+                .Where(entry => entry != null && !string.IsNullOrWhiteSpace(entry.Id)).ToList();
             if (entries.Count == 0)
             {
-                SetCountdownText(Strings.Title, "—", "—");
+                SetCountdownText(Strings.Title, "—", "00", "00", "00", "—");
                 return;
             }
-
             var now = DateTimeOffset.Now;
             var entry = entries.FirstOrDefault(a => a.Id == _plugin.Config.SelectedEntryId)
                 ?? CountdownCalculator.Sort(entries, now).First();
             var target = CountdownCalculator.ResolveTarget(entry, now);
             var diff = target - now;
-            var title = entry.Kind == CountdownKind.Anniversary
-                ? string.Format(Strings.AnniversaryTitleFormat, target.Year, entry.Title)
-                : string.Format(Strings.CountdownTitleFormat, target.Year, target.Month, target.Day, entry.Title);
-            string days;
-            string time;
+            var title = entry.Title;
+            string days, hours, minutes, seconds;
             if (diff < TimeSpan.Zero)
             {
                 days = Math.Max(1, (int)Math.Ceiling(-diff.TotalDays)).ToString();
-                time = Strings.Due;
+                hours = minutes = seconds = "00";
             }
             else
             {
-                days = diff.Days.ToString();
-                time = string.Format(Strings.TimeFormat, diff.Hours, diff.Minutes, diff.Seconds);
+                days = ((int)Math.Floor(diff.TotalDays)).ToString();
+                hours = diff.Hours.ToString("D2");
+                minutes = diff.Minutes.ToString("D2");
+                seconds = diff.Seconds.ToString("D2");
             }
-            SetCountdownText(title, days, time);
+            SetCountdownText(title, days, hours, minutes, seconds, target.ToString("yyyy.MM.dd"));
         }
 
-        private void SetCountdownText(string title, string days, string time)
+        private void SetCountdownText(string title, string days, string hours, string minutes, string seconds, string date)
         {
             ApplyDayTypography(days);
-            CompositionTitle.Text = title;
+            CompositionCaption.Text = title;
             FloatingTitle.Text = title;
             OverlayTitle.Text = title;
             CompositionDays.Text = days;
             FloatingDays.Text = days;
             OverlayDays.Text = days;
-            CompositionTime.Text = time;
-            FloatingTime.Text = time;
-            OverlayTime.Text = time;
+            FloatingHours.Text = hours;
+            FloatingMinutes.Text = minutes;
+            FloatingSeconds.Text = seconds;
+            CompositionDate.Text = date;
+            FloatingDate.Text = date;
+            OverlayMeta.Text = date;
         }
 
         private void ApplyDayTypography(string days)
@@ -402,12 +519,12 @@ namespace CountdownDays
                 : length == 5 ? 0.58
                 : 0.48;
 
-            CompositionDays.FontSize = 150 * factor;
-            CompositionDays.LineHeight = 154 * factor;
-            FloatingDays.FontSize = 100 * factor;
-            FloatingDays.LineHeight = 104 * factor;
-            OverlayDays.FontSize = 92 * factor;
-            OverlayDays.LineHeight = 96 * factor;
+            CompositionDays.FontSize = 132 * factor;
+            CompositionDays.LineHeight = 180 * factor;
+            FloatingDays.FontSize = 74 * factor;
+            FloatingDays.LineHeight = 101 * factor;
+            OverlayDays.FontSize = 82 * factor;
+            OverlayDays.LineHeight = 112 * factor;
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

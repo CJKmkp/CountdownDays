@@ -27,6 +27,9 @@ namespace CountdownDays
         public static string Today => IsEnglish ? "Today" : "今天";
         public static string Empty => IsEnglish ? "No entry yet." : "暂无目标，点添加添加第一个。";
         public static string DaysUnit => IsEnglish ? "days" : "天";
+        public static string HoursUnit => IsEnglish ? "HRS" : "时";
+        public static string MinutesUnit => IsEnglish ? "MIN" : "分";
+        public static string SecondsUnit => IsEnglish ? "SEC" : "秒";
         public static string TimeUnit => IsEnglish ? "HH:MM:SS" : "时:分:秒";
         public static string TimeFormat => IsEnglish ? "{0:D2}h : {1:D2}m : {2:D2}s" : "{0:D2} 时 : {1:D2} 分 : {2:D2} 秒";
         public static string CountdownTitleFormat => IsEnglish
@@ -48,6 +51,11 @@ namespace CountdownDays
         public static string CompositionChapter => IsEnglish ? "COUNTDOWN  /  A NEW CHAPTER" : "倒计时  /  开启新的篇章";
         public static string DesktopStyleLabel => IsEnglish ? "Desktop appearance" : "桌面显示样式";
         public static string DesktopStyleDescription => IsEnglish ? "Choose how the countdown blends with your wallpaper" : "选择倒计时与桌面壁纸的融合方式";
+        public static string FloatingThemeLabel => IsEnglish ? "Wallpaper widget theme" : "壁纸小组件主题";
+        public static string FloatingThemeDescription => IsEnglish ? "Auto samples wallpaper brightness, or choose a palette manually" : "自动根据壁纸亮度选择，也可以手动指定配色";
+        public static string[] FloatingThemeNames => IsEnglish
+            ? new[] { "Automatic (wallpaper)", "Dark wallpaper", "Light wallpaper" }
+            : new[] { "自动（根据壁纸）", "深色壁纸", "浅色壁纸" };
         public static string[] DesktopStyleNames => IsEnglish ? new[] { "Wallpaper composition", "Floating widget", "Wallpaper overlay" } : new[] { "壁纸构图式", "悬浮小组件式", "壁纸叠加式" };
         public static string OpacityLabel => IsEnglish ? "Window opacity" : "窗口透明度";
         public static string ScaleLabel => IsEnglish ? "UI scale" : "界面缩放";

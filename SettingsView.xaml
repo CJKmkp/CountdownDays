@@ -33,6 +33,14 @@
                     <ComboBox x:Name="DesktopStyleCombo" Width="190" MinWidth="160" SelectionChanged="DesktopStyleCombo_SelectionChanged"/>
                 </ui:SettingsCard>
 
+                <ui:SettingsCard x:Name="FloatingThemeCard"
+                                 Header="{x:Static local:Strings.FloatingThemeLabel}"
+                                 Description="{x:Static local:Strings.FloatingThemeDescription}"
+                                 Visibility="Collapsed">
+                    <ComboBox x:Name="FloatingThemeCombo" Width="190" MinWidth="160"
+                              SelectionChanged="FloatingThemeCombo_SelectionChanged"/>
+                </ui:SettingsCard>
+
                 <ui:SettingsCard Header="{x:Static local:Strings.OpacityLabel}"
                                  Description="{x:Static local:Strings.OpacityDescription}">
                     <ui:SettingsCard.HeaderIcon>
