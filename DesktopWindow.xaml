@@ -22,6 +22,7 @@
             <Grid x:Name="CompositionRoot" Visibility="Collapsed" ClipToBounds="True">
                 <Canvas IsHitTestVisible="False">
                     <Ellipse x:Name="CompositionGlow" Width="190" Height="190" Canvas.Left="74" Canvas.Top="-46" Opacity="0.72"/>
+                </Canvas>
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="214" Margin="14,18,14,0">
                     <TextBlock x:Name="CompositionTitle" Text="Countdown" Height="24" FontFamily="Noto Sans SC" FontSize="13" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#FFF1F6F4"/>
                     <Grid Height="104" Margin="0,7,0,0">
